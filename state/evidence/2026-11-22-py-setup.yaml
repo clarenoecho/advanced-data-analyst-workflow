@@ -1,0 +1,20 @@
+id: 2026-11-22-py-setup
+modul: py_setup
+tanggal: 2026-11-22
+jenis: validasi
+skor_persen: 92
+mode_ai: independent
+level_soal: "5 soal L1/L2, challenge L2"
+bukti:
+  - latihan/0_python_dasar/ujian_py_setup.ipynb
+pemahaman: >
+  Keputusan 1: Memilih .ipynb karena notebook mendukung
+  kombinasi kode, judul, identitas pembuat, tujuan, dan
+  kesimpulan dalam satu dokumen sehingga cocok untuk
+  eksplorasi dan dokumentasi analisis data.
+
+  Keputusan 2: Memisahkan Markdown Cell dan Code Cell
+  agar penjelasan serta dokumentasi tidak bercampur
+  dengan instruksi Python yang dijalankan dan menghasilkan
+  output.
+keputusan: validated

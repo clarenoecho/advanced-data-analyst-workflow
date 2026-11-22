@@ -27,19 +27,24 @@
 # ============================================================================
 
 versi_skema: 1
-diperbarui: 2026-10-30
+diperbarui: 2026-11-22
 pemain: Tasya
 target: Advanced Data Analyst
-posisi_saat_ini: {fase: 0, modul: py_setup, quest: null}
-quest_berikutnya: py_dasar
-kemenangan_terbaru: null
+posisi_saat_ini: {fase: 0, modul: py_dasar, quest: null}
+quest_berikutnya: py_kontrol
+kemenangan_terbaru: py_setup
 fase:
 - id: 0
   nama: PYTHON DASAR
   ringkasan: Setup • Sintaks • Struktur Data • Fungsi • File • Git
   modul:
-  - {id: py_setup, nama: 'Setup: Python, VS Code & Jupyter', status: aktif}
-  - {id: py_dasar, nama: 'Variabel, Tipe Data & Operator', status: belum}
+  - id: py_setup
+    nama: 'Setup: Python, VS Code & Jupyter'
+    status: validated
+    tanggal_validasi: 2026-11-22
+    review_berikutnya: 2026-11-29
+    evidence: [2026-11-22-py-setup]
+  - {id: py_dasar, nama: 'Variabel, Tipe Data & Operator', status: aktif}
   - {id: py_kontrol, nama: Percabangan & Perulangan, status: belum}
   - {id: py_struktur_data, nama: 'List, Tuple, Dictionary & Set', status: belum}
   - {id: py_fungsi_modul, nama: Fungsi & Modul, status: belum}
@@ -138,13 +143,13 @@ fase:
   - id: uji_hipotesis
     nama: Uji Hipotesis
     quest:
-    - {id: uh_konsep, nama: 'Konsep Uji Hipotesis & p-value', status: belum}
+    - {id: uh_konsep, nama: Konsep Uji Hipotesis & p-value, status: belum}
     - {id: uh_uji_umum, nama: 'T-test, Chi-square & ANOVA', status: belum}
   - id: ab_testing
     nama: A/B Testing
     quest:
-    - {id: ab_desain, nama: 'Desain Eksperimen & Sample Size', status: belum}
-    - {id: ab_analisis, nama: 'Analisis & Jebakan A/B Test', status: belum}
+    - {id: ab_desain, nama: Desain Eksperimen & Sample Size, status: belum}
+    - {id: ab_analisis, nama: Analisis & Jebakan A/B Test, status: belum}
   - id: regresi
     nama: Regresi
     quest:
@@ -167,7 +172,7 @@ fase:
     - {id: ba_funnel, nama: Analisis Funnel, status: belum}
     - {id: ba_cohort_retensi, nama: 'Cohort, Retensi & Churn', status: belum}
     - {id: ba_segmentasi, nama: 'Segmentasi: RFM & K-Means', status: belum}
-    - {id: ba_clv, nama: 'CLV & Unit Economics', status: belum}
+    - {id: ba_clv, nama: CLV & Unit Economics, status: belum}
   - {id: ba_forecasting, nama: Forecasting Dasar, status: belum}
   - {id: porto_5, nama: 'Portfolio #5: Studi Kasus E-commerce', tipe: portfolio, status: belum}
 - id: 6
@@ -177,14 +182,14 @@ fase:
   - id: excel_lanjut
     nama: Excel Lanjut
     quest:
-    - {id: xl_formula, nama: 'Formula Lanjut & Dynamic Array', status: belum}
+    - {id: xl_formula, nama: Formula Lanjut & Dynamic Array, status: belum}
     - {id: xl_pivot_powerquery, nama: PivotTable & Power Query, status: belum}
   - id: powerbi
     nama: Power BI
     quest:
-    - {id: pbi_powerquery_model, nama: 'Power Query & Data Model', status: belum}
-    - {id: pbi_dax_dasar, nama: 'DAX Dasar & CALCULATE', status: belum}
-    - {id: pbi_dax_waktu, nama: 'DAX Time Intelligence & Iterator', status: belum}
+    - {id: pbi_powerquery_model, nama: Power Query & Data Model, status: belum}
+    - {id: pbi_dax_dasar, nama: DAX Dasar & CALCULATE, status: belum}
+    - {id: pbi_dax_waktu, nama: DAX Time Intelligence & Iterator, status: belum}
     - {id: pbi_report, nama: Report Interaktif, status: belum}
     - {id: pbi_service, nama: 'Publish, Refresh & Keamanan', status: belum}
   - id: storytelling
