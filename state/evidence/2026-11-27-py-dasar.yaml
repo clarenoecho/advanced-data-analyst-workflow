@@ -1,0 +1,15 @@
+id: 2026-11-27-py-dasar
+modul: py_dasar
+tanggal: 2026-11-27
+jenis: validasi
+skor_persen: 99
+mode_ai: assisted
+level_soal: "Soal 1 L1; Soal 2–4 L1-L2; challenge L2"
+bukti:
+  - latihan/0_python_dasar/02_variabel_operator.py
+pemahaman: >
+  Keputusan 1: Memakai operator and untuk syarat promosi karena jumlah terjual
+  dan total penjualan harus sama-sama memenuhi batas minimum.
+  Keputusan 2: Mengonversi masukan jumlah dengan int() karena input()
+  menghasilkan teks, sedangkan jumlah perlu berupa angka untuk perhitungan.
+keputusan: validated

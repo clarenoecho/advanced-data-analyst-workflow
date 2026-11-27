@@ -1,5 +1,5 @@
 <!-- DIHASILKAN OTOMATIS oleh tools/progress.py dari state/state.yaml. JANGAN DIEDIT MANUAL. -->
-Diperbarui: 2026-11-22
+Diperbarui: 2026-11-27
 
 ```text
 🍳 DAPUR DATA: ADVANCED DATA ANALYST
@@ -12,8 +12,8 @@ Diperbarui: 2026-11-22
 🥚 FASE 0 — PYTHON DASAR                                 🔥 BERJALAN
 │
 ├── 🥄 Setup: Python, VS Code & Jupyter             🍽️ TERSAJI
-├── 🥄 Variabel, Tipe Data & Operator               🔥 SEDANG DIMASAK ◀
-├── 🥄 Percabangan & Perulangan                     🔒 TERKUNCI
+├── 🥄 Variabel, Tipe Data & Operator               🍽️ TERSAJI
+├── 🥄 Percabangan & Perulangan                     🔥 SEDANG DIMASAK ◀
 ├── 🥄 List, Tuple, Dictionary & Set                🔒 TERKUNCI
 ├── 🥄 Fungsi & Modul                               🔒 TERKUNCI
 ├── 🥄 Error Handling & File I/O                    🔒 TERKUNCI
@@ -65,11 +65,11 @@ Diperbarui: 2026-11-22
 
 ═══════════════════════════════════════════════════════
 
-🔥 RESEP AKTIF      : Variabel, Tipe Data & Operator
-➡️ RESEP BERIKUTNYA : Percabangan & Perulangan
-🏆 HIDANGAN TERAKHIR: Setup: Python, VS Code & Jupyter — 🍽️ TERSAJI
+🔥 RESEP AKTIF      : Percabangan & Perulangan
+➡️ RESEP BERIKUTNYA : List, Tuple, Dictionary & Set
+🏆 HIDANGAN TERAKHIR: Variabel, Tipe Data & Operator — 🍽️ TERSAJI
 
 📍 POSISI SEKARANG
-FASE 0 → Variabel, Tipe Data & Operator
+FASE 0 → Percabangan & Perulangan
 ═══════════════════════════════════════════════════════
 ```
