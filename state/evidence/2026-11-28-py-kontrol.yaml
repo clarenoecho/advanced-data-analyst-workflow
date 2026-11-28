@@ -1,0 +1,15 @@
+id: 2026-11-28-py-kontrol
+modul: py_kontrol
+tanggal: 2026-11-28
+jenis: validasi
+skor_persen: 73
+mode_ai: independent
+level_soal: "Soal 1 L1; Soal 2 L1-L2; Soal 3-4 L2; challenge L2"
+bukti:
+  - latihan/0_python_dasar/03_percabangan_perulangan.ipynb
+pemahaman: >
+  Keputusan 1: Ringkasan akhir dicetak setelah loop agar hanya tampil sekali;
+  pembaruan akumulator dilakukan pada kondisi transaksi yang dipilih.
+  Keputusan 2: Kondisi challenge perlu memakai batas minimal Rp300.000,
+  sehingga transaksi yang nilainya tepat Rp300.000 juga masuk tinjauan.
+keputusan: tetap
