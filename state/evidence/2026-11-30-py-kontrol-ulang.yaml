@@ -1,0 +1,16 @@
+id: 2026-11-30-py-kontrol-ulang
+modul: py_kontrol
+tanggal: 2026-11-30
+jenis: validasi
+skor_persen: 98
+mode_ai: assisted
+level_soal: "Soal 1 L1; Soal 2 L1-L2; Soal 3-4 L2; challenge L2"
+bukti:
+  - latihan/0_python_dasar/03_percabangan_perulangan_2026-11-30.ipynb
+pemahaman: >
+  Keputusan 1: Memakai >= 400000 karena syarat minimal Rp400.000 juga mencakup
+  transaksi yang nilainya tepat Rp400.000.
+  Keputusan 2: Menampilkan invoice yang memenuhi syarat di dalam cabang if dan
+  menampilkan ringkasan setelah loop agar hanya invoice prioritas yang dicetak
+  dan ringkasannya tidak berulang.
+keputusan: validated
