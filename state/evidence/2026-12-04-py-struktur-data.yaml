@@ -1,0 +1,15 @@
+id: 2026-12-04-py-struktur-data
+modul: py_struktur_data
+tanggal: 2026-12-04
+jenis: validasi
+skor_persen: 78
+mode_ai: assisted
+level_soal: "Soal 1 L1-L2; Soal 2-4 L2; challenge L2"
+bukti:
+  - latihan/0_python_dasar/04_list_tuple_dict_set.ipynb
+pemahaman: >
+  Keputusan 1: Menginisialisasi akumulator total dan jumlah pesanan dengan 0
+  agar dapat diperbarui selama loop.
+  Keputusan 2: Memakai format angka dengan pemisah ribuan dan tanpa desimal
+  agar nilai rupiah lebih mudah dibaca.
+keputusan: tetap

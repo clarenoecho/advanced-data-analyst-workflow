@@ -27,7 +27,7 @@
 # ============================================================================
 
 versi_skema: 1
-diperbarui: 2026-11-30
+diperbarui: 2026-12-04
 pemain: Tasya
 target: Advanced Data Analyst
 posisi_saat_ini: {fase: 0, modul: py_struktur_data, quest: null}
