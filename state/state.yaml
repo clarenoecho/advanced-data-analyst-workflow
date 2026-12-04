@@ -30,9 +30,9 @@ versi_skema: 1
 diperbarui: 2026-12-04
 pemain: Tasya
 target: Advanced Data Analyst
-posisi_saat_ini: {fase: 0, modul: py_struktur_data, quest: null}
-quest_berikutnya: py_fungsi_modul
-kemenangan_terbaru: py_kontrol
+posisi_saat_ini: {fase: 0, modul: py_fungsi_modul, quest: null}
+quest_berikutnya: py_error_file
+kemenangan_terbaru: py_struktur_data
 fase:
 - id: 0
   nama: PYTHON DASAR
@@ -56,8 +56,13 @@ fase:
     tanggal_validasi: 2026-11-30
     review_berikutnya: 2026-12-07
     evidence: [2026-11-30-py-kontrol-ulang]
-  - {id: py_struktur_data, nama: 'List, Tuple, Dictionary & Set', status: aktif}
-  - {id: py_fungsi_modul, nama: Fungsi & Modul, status: belum}
+  - id: py_struktur_data
+    nama: List, Tuple, Dictionary & Set
+    status: validated
+    tanggal_validasi: 2026-12-04
+    review_berikutnya: 2026-12-11
+    evidence: [2026-12-04-py-struktur-data-ulang]
+  - {id: py_fungsi_modul, nama: Fungsi & Modul, status: aktif}
   - {id: py_error_file, nama: Error Handling & File I/O, status: belum}
   - {id: py_venv_git, nama: 'Virtual Environment, pip, Git & GitHub', status: belum}
   - {id: py_oop, nama: OOP Dasar, status: belum, opsional: true}

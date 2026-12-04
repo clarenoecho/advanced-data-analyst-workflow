@@ -14,8 +14,8 @@ Diperbarui: 2026-12-04
 ├── 🥄 Setup: Python, VS Code & Jupyter             🍽️ TERSAJI
 ├── 🥄 Variabel, Tipe Data & Operator               🍽️ TERSAJI
 ├── 🥄 Percabangan & Perulangan                     🍽️ TERSAJI
-├── 🥄 List, Tuple, Dictionary & Set                🔥 SEDANG DIMASAK ◀
-├── 🥄 Fungsi & Modul                               🔒 TERKUNCI
+├── 🥄 List, Tuple, Dictionary & Set                🍽️ TERSAJI
+├── 🥄 Fungsi & Modul                               🔥 SEDANG DIMASAK ◀
 ├── 🥄 Error Handling & File I/O                    🔒 TERKUNCI
 ├── 🥄 Virtual Environment, pip, Git & GitHub       🔒 TERKUNCI
 ├── 🥄 OOP Dasar                                    ⏭️ OPSIONAL
@@ -65,11 +65,11 @@ Diperbarui: 2026-12-04
 
 ═══════════════════════════════════════════════════════
 
-🔥 RESEP AKTIF      : List, Tuple, Dictionary & Set
-➡️ RESEP BERIKUTNYA : Fungsi & Modul
-🏆 HIDANGAN TERAKHIR: Percabangan & Perulangan — 🍽️ TERSAJI
+🔥 RESEP AKTIF      : Fungsi & Modul
+➡️ RESEP BERIKUTNYA : Error Handling & File I/O
+🏆 HIDANGAN TERAKHIR: List, Tuple, Dictionary & Set — 🍽️ TERSAJI
 
 📍 POSISI SEKARANG
-FASE 0 → List, Tuple, Dictionary & Set
+FASE 0 → Fungsi & Modul
 ═══════════════════════════════════════════════════════
 ```

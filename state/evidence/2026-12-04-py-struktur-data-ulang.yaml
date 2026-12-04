@@ -1,0 +1,15 @@
+id: 2026-12-04-py-struktur-data-ulang
+modul: py_struktur_data
+tanggal: 2026-12-04
+jenis: validasi
+skor_persen: 96
+mode_ai: assisted
+level_soal: "Soal 1 L1-L2; Soal 2-4 L2; challenge L2"
+bukti:
+  - latihan/0_python_dasar/05_list_tuple_dict_set_ulang_2026-12-04.ipynb
+pemahaman: >
+  Keputusan 1: Menggunakan dictionary kosong untuk menampung ringkasan
+  penjualan per produk.
+  Keputusan 2: Menggunakan nama produk sebagai kunci dan total penjualan
+  sebagai nilai, agar transaksi lunas untuk produk yang sama dapat dijumlahkan.
+keputusan: validated
