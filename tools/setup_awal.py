@@ -7,10 +7,9 @@ Cukup dijalankan SEKALI (klik dua kali "Setup Awal.bat"). Yang dikerjakan:
     3. Menanyakan username GitHub, lalu mengisinya ke semua dokumen (tools/atur_github.py)
     4. Menyiapkan identitas Git (nama dan email) bila belum ada
     5. Membuat repo Git lokal, commit pertama, lalu push ke GitHub
-    6. Membangun paket aturan untuk ChatGPT Project (folder paket_project/)
 
-Sebelumnya, buat repo KOSONG bernama advanced-data-analyst-workflow di GitHub
-(Public, tanpa README). Lihat docs/panduan_mulai.md.
+Sebelum mulai, buat repo KOSONG bernama advanced-data-analyst-workflow di GitHub
+(Public atau Private, tanpa README). Lihat docs/panduan_mulai.md.
 
 Aman dijalankan ulang: langkah yang sudah selesai dilewati.
 """
@@ -68,14 +67,14 @@ def proses(root: Path, username: str | None, *, pasang=True, push=True, tanya_fn
         raise Gagal("Butuh Python 3.9 atau lebih baru.")
     if shutil.which("git") is None:
         raise Gagal("Git belum terpasang. Pasang dari https://git-scm.com/download/win lalu jalankan lagi.")
-    print(f"1/6 Python {sys.version.split()[0]} dan {git(root, '--version').stdout.strip()} siap")
+    print(f"1/5 Python {sys.version.split()[0]} dan {git(root, '--version').stdout.strip()} siap")
 
     # 2. paket
     if pasang:
         jalan([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt", "ipykernel"], root)
-        print("2/6 PyYAML dan kernel Jupyter terpasang")
+        print("2/5 PyYAML dan kernel Jupyter terpasang")
     else:
-        print("2/6 Pemasangan paket dilewati")
+        print("2/5 Pemasangan paket dilewati")
 
     # 3. username GitHub
     if not username:
@@ -86,9 +85,9 @@ def proses(root: Path, username: str | None, *, pasang=True, push=True, tanya_fn
     if terisi:
         for p in terisi:
             p.write_text(p.read_text(encoding="utf-8").replace(ag.PENANDA, username), encoding="utf-8", newline="\n")
-        print(f"3/6 Username '{username}' diisi ke {len(terisi)} dokumen")
+        print(f"3/5 Username '{username}' diisi ke {len(terisi)} dokumen")
     else:
-        print("3/6 Username sudah terisi sebelumnya")
+        print("3/5 Username sudah terisi sebelumnya")
 
     # 4. identitas Git
     if not git(root, "config", "user.name", cek=False).stdout.strip():
@@ -97,7 +96,7 @@ def proses(root: Path, username: str | None, *, pasang=True, push=True, tanya_fn
     if not git(root, "config", "user.email", cek=False).stdout.strip():
         email = tanya("    Email akun GitHub kamu: ", tanya_fn)
         git(root, "config", "--global", "user.email", email)
-    print("4/6 Identitas Git siap")
+    print("4/5 Identitas Git siap")
 
     # 5. repo lokal, commit pertama, push
     if not (root / ".git").exists():
@@ -109,7 +108,7 @@ def proses(root: Path, username: str | None, *, pasang=True, push=True, tanya_fn
     if git(root, "remote", "get-url", "origin", cek=False).returncode != 0:
         git(root, "remote", "add", "origin", url)
     if push:
-        print("5/6 Mengirim ke GitHub... (bila muncul jendela login GitHub, masuk dengan akunmu)")
+        print("5/5 Mengirim ke GitHub... (bila muncul jendela login GitHub, masuk dengan akunmu)")
         try:
             git(root, "push", "-u", "origin", "main")
         except Gagal as x:
@@ -117,12 +116,9 @@ def proses(root: Path, username: str | None, *, pasang=True, push=True, tanya_fn
                         "dan kamu sudah login, lalu jalankan Setup Awal lagi.")
         print(f"    Terkirim: https://github.com/{username}/{NAMA_REPO}")
     else:
-        print("5/6 Commit lokal dibuat (push dilewati)")
+        print("5/5 Commit lokal dibuat (push dilewati)")
 
-    # 6. paket ChatGPT Project
-    muat("bangun_paket").main(["--root", str(root)])
-    print("6/6 Paket aturan untuk ChatGPT Project ada di folder paket_project/")
-    print("\n✅ Setup selesai. Langkah berikutnya: siapkan ChatGPT Project (docs/panduan_chatgpt_project.md).")
+    print("\n✅ Setup selesai. Langkah berikutnya: buka folder ini sebagai workspace di Antigravity (lihat docs/panduan_antigravity.md).")
     return 0
 
 

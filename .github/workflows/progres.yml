@@ -3,7 +3,7 @@ name: progres
 # Penjaga progres belajar di sisi server.
 # - Setiap push ke main: jalankan tes, terapkan entri di state/inbox/, lalu periksa konsistensi state.
 # - Hanya script tools/progress.py yang mengubah state/state.yaml dan state/dashboard.md.
-#   Pihak lain (termasuk ChatGPT Work) cukup menaruh Evidence Entry di state/inbox/.
+#   Pihak lain (termasuk Antigravity atau jalur manual GitHub) cukup menaruh Evidence Entry di state/inbox/.
 # - Entri yang melanggar rubrik dipindah ke state/inbox/ditolak/ beserta alasannya,
 #   dan run ini diberi tanda merah.
 

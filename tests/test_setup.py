@@ -1,4 +1,4 @@
-"""Tes untuk tools/setup_awal.py, tools/atur_github.py, dan tools/bangun_paket.py.
+"""Tes untuk tools/setup_awal.py dan tools/atur_github.py.
 Memakai salinan repo di folder sementara dan remote bare sungguhan (tanpa jaringan).
 """
 import contextlib
@@ -42,6 +42,14 @@ class TestAturGithub(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.work = self.tmp / "work"
         salin_repo(self.work)
+        # File uji sintetis karena repo aktif sudah mengisi username asli
+        (self.work / "docs" / "contoh_uji.md").write_text(
+            f"https://raw.githubusercontent.com/{AG.PENANDA}/advanced-data-analyst-workflow/main/state/dashboard.md\n",
+            encoding="utf-8",
+        )
+        arsip = self.work / "docs" / "arsip_chatgpt"
+        arsip.mkdir(parents=True, exist_ok=True)
+        (arsip / "lama.md").write_text(f"arsip {AG.PENANDA}\n", encoding="utf-8")
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -50,64 +58,28 @@ class TestAturGithub(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return AG.main(["--root", str(self.work), *args])
 
-    def test_penanda_ada_di_dokumen_penting(self):
-        for f in ("system/04_protokol_mentor.md", "docs/panduan_chatgpt_project.md", "PANDUAN.md"):
-            self.assertIn(AG.PENANDA, (ROOT / f).read_text(encoding="utf-8"), f)
+    def test_arsip_chatgpt_dikecualikan(self):
+        sasaran = {p.relative_to(self.work).as_posix() for p in AG.sasaran(self.work)}
+        self.assertIn("docs/contoh_uji.md", sasaran)
+        self.assertNotIn("docs/arsip_chatgpt/lama.md", sasaran)
 
     def test_mengganti_semua_penanda(self):
         self.assertEqual(self.jalan("tasya-data"), 0)
         for p in AG.sasaran(self.work):
             self.assertNotIn(AG.PENANDA, p.read_text(encoding="utf-8"), p)
-        teks = (self.work / "system" / "04_protokol_mentor.md").read_text(encoding="utf-8")
+        teks = (self.work / "docs" / "contoh_uji.md").read_text(encoding="utf-8")
         self.assertIn("raw.githubusercontent.com/tasya-data/advanced-data-analyst-workflow/main/state/dashboard.md", teks)
+        # file arsip tidak disentuh
+        self.assertIn(AG.PENANDA, (self.work / "docs" / "arsip_chatgpt" / "lama.md").read_text(encoding="utf-8"))
 
     def test_dry_tidak_mengubah(self):
-        sebelum = (self.work / "system" / "04_protokol_mentor.md").read_text(encoding="utf-8")
+        sebelum = (self.work / "docs" / "contoh_uji.md").read_text(encoding="utf-8")
         self.assertEqual(self.jalan("tasya-data", "--dry"), 0)
-        self.assertEqual(sebelum, (self.work / "system" / "04_protokol_mentor.md").read_text(encoding="utf-8"))
+        self.assertEqual(sebelum, (self.work / "docs" / "contoh_uji.md").read_text(encoding="utf-8"))
 
     def test_username_tidak_sah_ditolak(self):
         for bad in ("-tasya", "tasya data", "tasya/x", "a" * 40, "tasya--data"):
             self.assertEqual(self.jalan("--", bad), 1, bad)
-
-
-class TestBangunPaket(unittest.TestCase):
-    def test_paket_berisi_empat_file_tanpa_front_matter_ganda(self):
-        tmp = Path(tempfile.mkdtemp())
-        try:
-            salin_repo(tmp / "work")
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(muat("bangun_paket").main(["--root", str(tmp / "work")]), 0)
-            berkas = sorted(p.name for p in (tmp / "work" / "paket_project").iterdir())
-            self.assertEqual(berkas, ["02_roadmap.md", "09_kurikulum.md", "aturan_mentor.md"])
-            self.assertLessEqual(len(berkas), 3, "harus muat di kuota unggah ChatGPT Free (3 file per hari)")
-            aturan = (tmp / "work" / "paket_project" / "aturan_mentor.md").read_text(encoding="utf-8")
-            self.assertIn("Dapur Data", aturan)
-            self.assertIn("[BAGIAN 7 dari 7] KEBIJAKAN REFERENSI BELAJAR", aturan)
-            self.assertIn("RUBRIK VALIDASI", aturan)
-            self.assertIn("Mode hemat ChatGPT Free", aturan)
-            self.assertIn("Instruksi inti", aturan)
-            self.assertNotIn("\n---\ndokumen:", aturan)
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-
-
-class TestSalinDashboard(unittest.TestCase):
-    def test_teks_berisi_dashboard_tanpa_komentar(self):
-        SD = muat("salin_dashboard")
-        teks = SD.teks_dashboard(ROOT)
-        self.assertTrue(teks.startswith("cek progres"))
-        self.assertIn("DAPUR DATA", teks)
-        self.assertNotIn("<!--", teks)
-
-    def test_tanpa_dashboard_gagal_dengan_pesan(self):
-        tmp = Path(tempfile.mkdtemp())
-        try:
-            with contextlib.redirect_stdout(io.StringIO()) as out:
-                self.assertEqual(muat("salin_dashboard").main(["--root", str(tmp)]), 1)
-            self.assertIn("tidak ditemukan", out.getvalue())
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
 
 
 class TestSetupAwal(unittest.TestCase):
@@ -116,6 +88,7 @@ class TestSetupAwal(unittest.TestCase):
         self.work = self.tmp / "work"
         self.remote = self.tmp / "remote.git"
         salin_repo(self.work)
+        (self.work / "docs" / "contoh_uji.md").write_text(f"repo/{AG.PENANDA}/x\n", encoding="utf-8")
         git(self.tmp, "init", "--bare", "-b", "main", str(self.remote))
         # konfigurasi git global palsu supaya tes tidak menyentuh milik pengguna
         self.env_lama = {k: os.environ.get(k) for k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM")}
@@ -146,13 +119,14 @@ class TestSetupAwal(unittest.TestCase):
         self.assertEqual(kode, 0, keluar)
         self.assertEqual(git(self.remote, "log", "-1", "--format=%s", "main"), "awal: Dapur Data siap dipakai")
         self.assertEqual(git(self.work, "config", "user.name"), "Tasya")
-        teks = (self.work / "system" / "04_protokol_mentor.md").read_text(encoding="utf-8")
-        self.assertIn("tasya-data/advanced-data-analyst-workflow", teks)
-        self.assertTrue((self.work / "paket_project" / "aturan_mentor.md").exists())
+        teks = (self.work / "docs" / "contoh_uji.md").read_text(encoding="utf-8")
+        self.assertIn("repo/tasya-data/x", teks)
+        self.assertFalse((self.work / "paket_project").exists())
         berkas = git(self.remote, "ls-tree", "-r", "--name-only", "main").splitlines()
+        self.assertIn("AGENTS.md", berkas)
+        self.assertIn(".agents/skills/dapur-data-mentor/SKILL.md", berkas)
         self.assertIn("state/state.yaml", berkas)
         self.assertIn("latihan/0_python_dasar/.gitkeep", berkas)
-        self.assertFalse(any(b.startswith("paket_project/") for b in berkas))
         self.assertFalse(any("__pycache__" in b for b in berkas))
         self.assertEqual(P.check(P.Repo(self.work))[0], [])
 

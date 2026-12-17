@@ -1,7 +1,7 @@
 ---
 dokumen: alur_kerja_command
-versi: 1.0
-tanggal: 2026-10-30
+versi: 2.0
+tanggal: 2026-12-17
 peran: Arti setiap command, tempat menyimpan file, dan alur dari belajar sampai progres tersimpan. Dibaca mentor dan Tasya.
 ---
 
@@ -11,17 +11,17 @@ peran: Arti setiap command, tempat menyimpan file, dan alur dari belajar sampai 
 
 | Pelaku | Tugas |
 |---|---|
-| **Mentor AI** (ChatGPT Project) | Mengajar, melatih, menguji, memberi umpan balik, mengusulkan Evidence Entry |
+| **Mentor AI** (Antigravity) | Mengajar, melatih, membaca file latihan (read-only), menguji, mengusulkan Evidence Entry, dan menjalankan `tools/simpan.py` setelah disetujui Tasya |
 | **`tools/progress.py`** | Memeriksa entri terhadap rubrik, mengubah `state.yaml`, membuat dashboard, menghitung jadwal review |
-| **Simpan Progres** (`Simpan Progres.bat` → `tools/simpan.py`) | Satu klik: ambil entri dari clipboard, periksa, terapkan, commit, dan push ke GitHub |
+| **Simpan Progres** (`tools/simpan.py` / `Simpan Progres.bat`) | Satu perintah: baca entri, `git pull`, periksa rubrik, terapkan ke state, commit, dan push ke GitHub |
 | **Workflow GitHub** (`progres.yml`) | Pengaman di server: menjalankan tes dan pemeriksaan pada setiap push |
-| **Tasya** | Belajar, mengerjakan ujian, menyalin entri dari mentor, lalu klik dua kali Simpan Progres |
+| **Tasya** | Belajar, mengerjakan latihan/ujian di folder repo, meninjau dan menyetujui Evidence Entry |
 
-Mentor tidak mengubah `state.yaml`, `dashboard.md`, atau `state/evidence/`, dan tidak menyatakan status naik.
+Mentor tidak pernah mengedit `state.yaml`, `dashboard.md`, atau `state/evidence/` secara manual, dan tidak menyatakan status naik sebelum `tools/simpan.py` berhasil.
 
 ## Command
 
-Tasya cukup mengetik salah satu command ini di ChatGPT Project.
+Tasya cukup mengetik salah satu command ini di chat Antigravity (diaktifkan melalui `AGENTS.md` dan skill `.agents/skills/dapur-data-mentor/SKILL.md`).
 
 | Command | Fungsi |
 |---|---|
@@ -30,15 +30,15 @@ Tasya cukup mengetik salah satu command ini di ChatGPT Project.
 | `latihan` | 3–5 soal + 1 challenge dari materi yang sudah diajarkan, tanpa penilaian resmi |
 | `ujian` | Ujian validasi resep aktif ("dicicip"), lalu Evidence Entry bila selesai |
 | `review` | Retrieval review untuk resep yang jatuh tempo |
-| `simpan` | Rangkum sesi dan serahkan Evidence Entry (bila ada ujian/review yang selesai) beserta pengingat cara menyimpan |
+| `simpan` | Rangkum sesi, tampilkan Evidence Entry, lalu jalankan `tools/simpan.py` setelah disetujui Tasya |
 | `bingung` | Minta penjelasan ulang dengan cara lain, contoh lebih sederhana, atau analogi |
 | `teruskan` | Lanjutkan jawaban mentor yang dipecah karena terlalu panjang |
 
 ### `cek progres`
 
-1. Buka `state/dashboard.md` dan `state/state.yaml` terbaru dari GitHub (alamat di `system/04_protokol_mentor.md`). Bila Tasya sudah menempelkan dashboard (hasil `Salin Dashboard.bat`), pakai teks itu.
-2. Tampilkan isi `dashboard.md` **apa adanya** dalam blok kode, beserta tanggal "Diperbarui".
-3. Sebut review yang jatuh tempo berdasarkan `review_berikutnya` dan `perlu_review` di `state.yaml`.
+1. Baca `state/dashboard.md` dan `state/state.yaml` langsung dari folder workspace lokal, serta jalankan `python tools/progress.py due`.
+2. Tampilkan isi `state/dashboard.md` **apa adanya** dalam blok kode ```` ```text ````, beserta tanggal "Diperbarui".
+3. Sebut review yang jatuh tempo berdasarkan hasil `progress.py due` (`review_berikutnya` dan `perlu_review` di `state.yaml`).
 4. Jangan mengarang kemajuan.
 
 ### `lanjut`
@@ -51,7 +51,7 @@ Melanjutkan resep di `posisi_saat_ini`, mengikuti `system/08_penyajian_materi.md
 
 ### `ujian`
 
-Ujian validasi sesuai `system/03_rubrik_validasi.md`: mencakup semua item *Wajib* resep aktif, minimal satu soal L2, plus satu challenge. Tasya mengerjakannya di notebook/file di folder repo, lalu **menempelkan kode dan outputnya sebagai teks** di chat (tidak perlu mengunggah file). Mentor menilai per soal, memberi umpan balik, meminta Tasya menjelaskan dua keputusan, lalu menyerahkan Evidence Entry (lulus atau `tetap`) yang merujuk file di folder repo itu.
+Ujian validasi sesuai `system/03_rubrik_validasi.md`: mencakup semua item *Wajib* resep aktif, minimal satu soal L2, plus satu challenge. Tasya mengerjakannya di notebook/file di folder repo, lalu menyebutkan path file tersebut (atau menempelkan kode/output). Mentor membaca file secara read-only, menilai per soal, memberi umpan balik, meminta Tasya menjelaskan dua keputusan, lalu menampilkan Evidence Entry (lulus atau `tetap`) untuk dikonfirmasi sebelum disimpan.
 
 ### `review`
 
@@ -59,7 +59,7 @@ Ujian validasi sesuai `system/03_rubrik_validasi.md`: mencakup semua item *Wajib
 
 ### `simpan`
 
-Mentor merangkum sesi. Bila ada ujian atau review yang selesai, mentor menyerahkan Evidence Entry sebagai satu blok YAML dan mengingatkan langkah di bagian "Menyimpan progres". Mentor sendiri tidak melakukan commit.
+Mentor merangkum sesi dan memastikan file di `bukti:` benar-benar ada di repo. Bila ada ujian atau review yang selesai, mentor menampilkan Evidence Entry sebagai satu blok YAML dan meminta persetujuan Tasya. Setelah Tasya menyetujui, mentor menjalankan `python tools/simpan.py --berkas entri_sementara.yaml` (didahului `--dry`) lalu menghapus file sementara. Mentor sendiri tidak pernah mengedit `state.yaml` secara manual.
 
 ## Tempat menyimpan file
 
@@ -91,16 +91,18 @@ Aturan:
 
 ## Menyimpan progres
 
-### Jalur utama: Simpan Progres (2 langkah)
+### Jalur utama: Konfirmasi di Antigravity (semi-otomatis)
 
-1. Setelah ujian, salin **seluruh** blok YAML Evidence Entry dari mentor (tombol *Copy* di blok kode).
+1. Setelah ujian/review selesai, mentor menampilkan **seluruh** blok YAML Evidence Entry untuk diperiksa Tasya.
+2. Tasya memeriksa isi entri dan memastikan file di `bukti:` sudah tersimpan (`Ctrl+S`) dengan nama yang sama persis, lalu memberi persetujuan di chat.
+3. Setelah disetujui, mentor menulis entri ke file sementara (`entri_sementara.yaml`, sudah diabaikan `.gitignore`), menjalankan simulasi `--dry`, lalu menjalankan `python tools/simpan.py --berkas entri_sementara.yaml` (membaca entri, `git pull`, memeriksa rubrik, menerapkan ke `state.yaml`/`dashboard.md`/`state/evidence/`, memeriksa konsistensi, commit bukti + state, lalu push ke GitHub), dan menghapus file sementara.
+
+### Jalur alternatif manual: `Simpan Progres.bat`
+
+1. Salin **seluruh** blok YAML Evidence Entry dari chat.
 2. Klik dua kali **`Simpan Progres.bat`** di folder repo (atau shortcut-nya di Desktop).
 
-Jendela hitam menampilkan 6 langkah: membaca entri, `git pull`, memeriksa rubrik, menerapkan, memeriksa konsistensi, lalu commit dan push. Bila muncul **✅ Progres tersimpan**, selesai. Beri jeda ±5 menit sebelum `cek progres` karena cache GitHub.
-
-Sebelum klik, pastikan file bukti sudah disimpan di folder repo dan namanya cocok dengan `bukti:`. File itu tidak perlu di-commit sendiri; Simpan Progres memasukkannya ke commit yang sama.
-
-**Jika entri ditolak:** pesan menyebut aturan yang dilanggar dan tidak ada file yang berubah. Tempel pesan itu ke mentor, perbaiki entrinya bersama, lalu simpan lagi.
+**Jika entri ditolak:** pesan menyebut aturan yang dilanggar dan tidak ada file yang berubah. Perbaiki entrinya bersama mentor, lalu simpan lagi.
 
 **Jika push gagal atau sedang tanpa internet:** progres sudah tersimpan di laptop. Saat online, buka terminal di folder repo dan jalankan `git pull --rebase` lalu `git push`.
 
@@ -111,7 +113,7 @@ Bila laptop sedang bermasalah: unggah file bukti ke repo lewat situs GitHub, lal
 ## Alur singkat
 
 ```text
-lanjut → latihan → ujian → mentor menyerahkan Evidence Entry
-  → salin → klik dua kali Simpan Progres.bat
-  → mentor membaca progres terbaru dari GitHub → lanjut ke resep berikutnya
+lanjut → latihan → ujian → mentor tampilkan Evidence Entry (YAML)
+  → Tasya setuju → mentor jalankan tools/simpan.py (validasi + state + commit + push)
+  → mentor baca state lokal terbaru → lanjut ke resep berikutnya
 ```

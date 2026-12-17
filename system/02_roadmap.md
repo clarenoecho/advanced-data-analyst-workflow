@@ -29,7 +29,7 @@ Sumber lengkapnya ada di `docs/sumber_riset.md`.
 4. **BI setelah analisis.** Dashboard menyajikan analisis yang benar, bukan menggantikannya.
 5. **AI di akhir, bukan di awal.** AI dipakai paling efektif oleh orang yang bisa memeriksa hasilnya.
 6. Machine learning **tidak** menjadi fase sendiri. Regresi masuk Fase 4, sedangkan clustering dan forecasting masuk Fase 5 sebagai alat analis.
-7. **Semuanya gratis.** Mentor berjalan di ChatGPT Free, dan setiap alat praktik punya versi gratis: Python dan library-nya, SQLite, PostgreSQL, BigQuery Sandbox, dbt Core, Excel untuk web, Power BI Desktop, dan Gemini API tingkat gratis. Fitur berbayar hanya dipelajari sebagai konsep.
+7. **Semuanya gratis.** Mentor berjalan di Antigravity (workspace lokal), dan setiap alat praktik punya versi gratis: Python dan library-nya, SQLite, PostgreSQL, BigQuery Sandbox, dbt Core, Excel untuk web, Power BI Desktop, dan Gemini API tingkat gratis. Fitur berbayar hanya dipelajari sebagai konsep.
 
 ## Pangkat
 

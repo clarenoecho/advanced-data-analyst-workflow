@@ -1,6 +1,6 @@
 # 🚀 Panduan Mulai (sekali saja)
 
-Panduan ini menyiapkan laptop Tasya (Windows) sampai siap belajar. Perkiraan waktu: 30–45 menit. Bila ada langkah yang macet, tempel pesan errornya ke mentor di ChatGPT atau minta bantuan orang yang memberimu folder ini.
+Panduan ini menyiapkan laptop Tasya (Windows) sampai siap belajar di **Antigravity**. Perkiraan waktu: 30–45 menit. Bila ada langkah yang macet, tanyakan langsung di chat Antigravity.
 
 ---
 
@@ -13,7 +13,7 @@ Panduan ini menyiapkan laptop Tasya (Windows) sampai siap belajar. Perkiraan wak
 
 1. Setelah login, klik **+** (kanan atas) → **New repository**.
 2. **Repository name:** `advanced-data-analyst-workflow` (harus persis sama).
-3. Pilih **Public**. Mentor AI membaca progres dari repo ini, jadi repo harus publik.
+3. Pilih **Public** (atau **Private** jika tidak ingin terlihat publik). Di Antigravity, mentor membaca progres langsung dari folder lokal, sementara GitHub berfungsi sebagai backup, portofolio, dan pengaman GitHub Actions.
 4. **Jangan** centang *Add a README*, *.gitignore*, atau *license*. Repo harus benar-benar kosong.
 5. Klik **Create repository**.
 
@@ -54,35 +54,32 @@ Jendela hitam akan:
 2. memasang paket kecil yang dibutuhkan,
 3. **menanyakan username GitHub**, lalu mengisinya ke semua dokumen,
 4. menanyakan nama dan email untuk Git (pakai email akun GitHub),
-5. mengirim isi folder ke repo GitHub. **Jendela login GitHub akan muncul**: pilih *Sign in with your browser* dan izinkan,
-6. membuat folder `paket_project/` berisi 3 file aturan untuk ChatGPT.
+5. mengirim isi folder ke repo GitHub. **Jendela login GitHub akan muncul**: pilih *Sign in with your browser* dan izinkan.
 
 Bila muncul **✅ Setup selesai**, buka `https://github.com/<username-mu>/advanced-data-analyst-workflow` dan pastikan file-filenya sudah ada.
 
-## 6. Siapkan mentor di ChatGPT
+## 6. Siapkan mentor di Antigravity
 
-Ikuti [`panduan_chatgpt_project.md`](panduan_chatgpt_project.md).
+Ikuti [`panduan_antigravity.md`](panduan_antigravity.md) (cukup buka folder repo ini sebagai **Active Workspace** di Antigravity).
 
 ## 7. (Opsional) Shortcut Simpan Progres di Desktop
 
-Klik kanan `Simpan Progres.bat` → **Show more options** → **Send to** → **Desktop (create shortcut)**. Ganti namanya menjadi "💾 Simpan Progres" bila mau.
+Jika suatu saat ingin menyimpan Evidence Entry secara manual lewat clipboard, klik kanan `Simpan Progres.bat` → **Show more options** → **Send to** → **Desktop (create shortcut)**.
 
 ---
 
 ## Belajar sehari-hari
 
 ```text
-1. Buka chat baru di ChatGPT Project "Dapur Data" → ketik: cek progres
-2. Ketik: lanjut          → pelajari materinya, coba kodenya di VS Code (notebook di folder latihan/)
-3. Ketik: latihan         → pemanasan; tempel kode + output sebagai teks (jangan unggah file)
-4. Ketik: ujian           → dicicip mentor; bila lulus, mentor memberi blok YAML
-5. Salin blok YAML itu    → klik dua kali Simpan Progres.bat
+1. Buka folder repo di Antigravity (chat baru) → ketik: cek progres
+2. Ketik: lanjut          → pelajari materinya, coba kodenya di notebook (folder latihan/)
+3. Ketik: latihan         → pemanasan; sebutkan nama file latihanmu untuk dikoreksi mentor
+4. Ketik: ujian           → dicicip mentor; bila lulus, mentor menampilkan blok YAML
+5. Setujui blok YAML itu  → mentor otomatis menjalankan tools/simpan.py & push ke GitHub
 6. Kembali ke langkah 1 untuk resep berikutnya
 ```
 
 Ingat: file yang disebut di `bukti:` harus sudah tersimpan di folder repo, dan namanya harus sama persis.
-
-Sistem ini dirancang untuk **ChatGPT Free**. Kuota unggah file di paket Free sekitar 3 per hari, jadi biasakan menempelkan kode dan output sebagai teks. Bila mentor tidak bisa membuka GitHub, klik dua kali **`Salin Dashboard.bat`** lalu tempel hasilnya ke chat.
 
 ## Masalah umum
 
@@ -92,5 +89,4 @@ Sistem ini dirancang untuk **ChatGPT Free**. Kuota unggah file di paket Free sek
 | Push gagal: *repository not found* | Cek nama repo di GitHub persis `advanced-data-analyst-workflow` dan username yang diketik benar |
 | Push gagal: *rejected* / *non-fast-forward* | Repo di GitHub tidak kosong. Hapus repo itu lalu buat ulang tanpa README, kemudian jalankan Setup Awal lagi |
 | VS Code minta memasang *ipykernel* | Klik *Install* |
-| Mentor tidak bisa membuka GitHub | Pastikan repo **Public**. Bila masih gagal, klik dua kali `Salin Dashboard.bat` lalu tempel ke chat |
-| ChatGPT bilang batas tercapai | Paket Free punya batas pemakaian. Tunggu beberapa jam, sementara itu kerjakan latihan di notebook |
+| Mentor tidak mengenali command `cek progres` | Pastikan folder `advanced-data-analyst-workflow` sudah dibuka sebagai **Active Workspace** di Antigravity agar `AGENTS.md` dan `.agents/skills/` terbaca |

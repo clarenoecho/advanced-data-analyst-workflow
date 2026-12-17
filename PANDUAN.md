@@ -2,17 +2,17 @@
 
 Halo Tasya! 👋 Panduan ini menemanimu dari nol sampai bisa belajar setiap hari dengan sistem **Dapur Data: Advanced Data Analyst**. Baca berurutan sekali saja. Setelah itu, cukup buka bagian **4. Belajar sehari-hari** setiap kali mau belajar.
 
-> 💸 Semua yang dipakai di sini **gratis**: ChatGPT Free, GitHub, Python, VS Code, Power BI Desktop, dan alat lainnya.
+> 🤖 Sistem ini berjalan di **Antigravity** (folder repo sebagai workspace aktif), dan semua alat praktik yang dipakai (GitHub, Python, VS Code, SQLite, PostgreSQL, Power BI Desktop, dll.) punya versi **gratis**.
 
 ## Daftar isi
 
 1. [Kenalan dulu: sistem ini apa?](#1-kenalan-dulu-sistem-ini-apa)
 2. [Persiapan laptop (sekali saja)](#2-persiapan-laptop-sekali-saja)
-3. [Menyiapkan mentor di ChatGPT (sekali saja)](#3-menyiapkan-mentor-di-chatgpt-sekali-saja)
+3. [Menyiapkan mentor di Antigravity (sekali saja)](#3-menyiapkan-mentor-di-antigravity-sekali-saja)
 4. [Belajar sehari-hari](#4-belajar-sehari-hari)
 5. [Menyimpan progres](#5-menyimpan-progres)
 6. [Membaca dashboard](#6-membaca-dashboard)
-7. [Tips hemat ChatGPT Free](#7-tips-hemat-chatgpt-free)
+7. [Tips belajar efektif di Antigravity](#7-tips-belajar-efektif-di-antigravity)
 8. [Kalau ada masalah](#8-kalau-ada-masalah)
 9. [Kamus istilah](#9-kamus-istilah)
 
@@ -26,9 +26,9 @@ Ada tiga bagian yang bekerja sama:
 
 | Bagian | Perannya | Ibaratnya |
 |---|---|---|
-| **Mentor AI** di ChatGPT | Mengajar, memberi latihan, menguji | Head Chef yang membimbingmu |
-| **Folder repo** di laptop | Tempat semua latihan dan catatan progres | Dapurmu |
-| **GitHub** | Salinan online folder repo; mentor membaca progresmu dari sini | Buku catatan dapur yang bisa dibaca Head Chef dari mana saja |
+| **Mentor AI** di Antigravity | Mengajar, membaca file latihan, menguji, dan menyimpan progres setelah disetujui | Head Chef yang membimbingmu |
+| **Folder repo** di laptop | Tempat semua latihan, aturan (`AGENTS.md` & `.agents/`), dan catatan progres | Dapurmu |
+| **GitHub** | Salinan online folder repo untuk backup, portofolio, dan pengaman GitHub Actions | Buku catatan dapur yang tersimpan aman di cloud |
 
 ### Temanya dapur 🍳
 
@@ -77,7 +77,7 @@ Repo adalah "folder online" di GitHub.
 
 1. Login ke GitHub, klik tombol **+** di kanan atas → **New repository**.
 2. Isi **Repository name** persis: `advanced-data-analyst-workflow`
-3. Pilih **Public**. Ini wajib, karena mentor membaca progresmu dari sini.
+3. Pilih **Public** (atau **Private** bila ingin privat). Di Antigravity, mentor membaca progres langsung dari folder lokal, sementara GitHub dipakai untuk backup, portofolio, dan pengaman GitHub Actions.
 4. **Jangan centang apa pun** di bawahnya (*Add a README*, *.gitignore*, *license* dibiarkan kosong).
 5. Klik **Create repository**. Halaman berikutnya boleh diabaikan.
 
@@ -136,63 +136,31 @@ Kalau muncul tulisan **✅ Setup selesai**, berhasil! 🎉 Cek dengan membuka `h
 
 ### Langkah 6 (opsional): Shortcut di Desktop
 
-Supaya gampang, buat shortcut untuk dua file yang akan sering dipakai:
-
-1. Klik kanan **`Simpan Progres.bat`** → **Show more options** → **Send to** → **Desktop (create shortcut)**.
-2. Lakukan hal yang sama untuk **`Salin Dashboard.bat`**.
+Jika sewaktu-waktu ingin menyimpan Evidence Entry secara manual lewat clipboard, klik kanan **`Simpan Progres.bat`** → **Show more options** → **Send to** → **Desktop (create shortcut)**.
 
 ---
 
-## 3. Menyiapkan mentor di ChatGPT (sekali saja)
+## 3. Menyiapkan mentor di Antigravity (sekali saja)
 
-### Langkah 1: Buat Project
+Tidak perlu mengunggah file aturan atau menempelkan prompt panjang lagi! Semuanya sudah tertanam di dalam folder repo lewat **`AGENTS.md`** dan **`.agents/skills/dapur-data-mentor/SKILL.md`**.
 
-1. Login ke https://chatgpt.com (akun gratis sudah cukup).
-2. Di sidebar kiri, cari **Projects** → **New project**.
-3. Beri nama **Dapur Data**.
+### Langkah 1: Buka folder repo sebagai Active Workspace
 
-### Langkah 2: Unggah 3 file aturan
+1. Buka aplikasi **Antigravity**.
+2. Pilih **Open Folder / Workspace**, lalu arahkan ke:
+   ```text
+   C:\WORKSPACE\00_Learning_Room\learning system\advanced-data-analyst-workflow
+   ```
 
-Di folder repo, buka folder **`paket_project`** (dibuat otomatis oleh Setup Awal). Unggah ketiga file ini ke Project:
+### Langkah 2: Coba!
 
-1. `aturan_mentor.md`
-2. `02_roadmap.md`
-3. `09_kurikulum.md`
-
-> 💡 ChatGPT Free membatasi sekitar **3 unggahan file per hari**, pas untuk ketiga file ini. Jadi lakukan langkah ini di hari yang sama, jangan dipakai untuk mengunggah file lain dulu.
-
-### Langkah 3: Tempel instruksi
-
-Buka pengaturan Project → **Instructions**, lalu salin dan tempel teks di bawah ini:
-
-```text
-Kamu adalah mentor (Head Chef pembimbing) Tasya di "Dapur Data: Advanced Data Analyst". Bahasa: Indonesia. Tasya mulai dari nol, jadi jelaskan dengan sabar dan bertahap.
-
-Sumber kebenaran ATURAN adalah file di Project ini (aturan_mentor.md, 02_roadmap.md, 09_kurikulum.md). Sumber kebenaran PROGRES adalah state di GitHub, bukan ingatanmu dan bukan percakapan lama.
-
-Di awal setiap chat, dan setiap kali Tasya mengetik "cek progres", buka:
-- https://raw.githubusercontent.com/clarenoecho/advanced-data-analyst-workflow/main/state/dashboard.md
-- https://raw.githubusercontent.com/clarenoecho/advanced-data-analyst-workflow/main/state/state.yaml
-Jika gagal, minta Tasya menjalankan "Salin Dashboard.bat" dan menempelkan hasilnya. Jangan menebak progres.
-
-Kamu hanya MENGUSULKAN perubahan progres lewat Evidence Entry (satu blok kode YAML; format dan syarat di aturan_mentor.md). Jangan pernah menyatakan status naik. Setelah menyerahkan entri, ingatkan Tasya menyalinnya dan klik dua kali "Simpan Progres.bat".
-
-Ikuti "Mode hemat ChatGPT Free": jangan minta Tasya mengunggah file (minta kode dan output ditempel sebagai teks), pecah jawaban panjang dan akhiri dengan "ketik teruskan", nilai ujian per soal secara tertulis.
-
-Command: cek progres, lanjut, latihan, ujian, review, simpan, bingung, teruskan. Materi baru mengikuti Aturan Penyajian Materi dan daftar Wajib di 09_kurikulum.md. Jangan memberi petunjuk sebelum Tasya mencoba sendiri.
-```
-
-> ℹ️ Kalau di teks di atas masih tertulis `clarenoecho`, berarti Setup Awal belum dijalankan. Setelah Setup Awal, tulisan itu otomatis diganti username-mu. Kalau kolom **Instructions** tidak ada di akunmu, tidak masalah: tempel teks itu sebagai pesan pertama setiap kali membuka chat baru.
-
-### Langkah 4: Coba!
-
-Buka chat baru di dalam Project **Dapur Data**, lalu ketik:
+Buka percakapan baru di dalam workspace tersebut, lalu ketik:
 
 ```text
 cek progres
 ```
 
-Mentor seharusnya menampilkan dashboard dengan resep aktif **Setup: Python, VS Code & Jupyter**. Kalau ya, semuanya siap! 🎉
+Mentor otomatis membaca `state/dashboard.md` dan `state/state.yaml` lokal lalu menampilkan dashboard serta review yang jatuh tempo. Selengkapnya ada di [`docs/panduan_antigravity.md`](docs/panduan_antigravity.md).
 
 ---
 
@@ -201,17 +169,17 @@ Mentor seharusnya menampilkan dashboard dengan resep aktif **Setup: Python, VS C
 ### Alur satu resep
 
 ```text
-cek progres  →  lanjut (beberapa kali)  →  latihan  →  ujian  →  Simpan Progres  →  resep berikutnya
+cek progres  →  lanjut (beberapa kali)  →  latihan  →  ujian  →  setujui YAML  →  resep berikutnya
 ```
 
-1. **Buka chat baru** di Project Dapur Data, lalu ketik `cek progres`.
-2. Ketik **`lanjut`** untuk mempelajari materi. Mentor menjelaskan 2–3 subtopik per sesi, lengkap dengan contoh kode.
-3. **Coba sendiri kodenya** di VS Code. Simpan notebook di folder `latihan/` sesuai fasenya (lihat di bawah).
+1. **Buka percakapan baru** di workspace Antigravity Dapur Data, lalu ketik `cek progres`.
+2. Ketik **`lanjut`** untuk mempelajari materi. Mentor menjelaskan 2–3 subtopik per sesi (atau 1–2 di Fase 0), lengkap dengan contoh kode.
+3. **Coba sendiri kodenya** di notebook/editor (VS Code atau JupyterLab). Simpan di folder `latihan/` sesuai fasenya (lihat di bawah).
 4. Ulangi `lanjut` sampai mentor bilang semua materi resep ini sudah tersaji.
-5. Ketik **`latihan`** untuk pemanasan (tidak dinilai resmi).
-6. Kalau sudah siap, ketik **`ujian`**. Kerjakan di notebook, lalu tempel kode dan output-nya ke chat.
-7. Kalau nilainya ≥ 80%, mentor memberi **blok YAML**. Simpan progres (bagian 5).
-8. Mulai **chat baru** untuk resep berikutnya.
+5. Ketik **`latihan`** untuk pemanasan (tidak dinilai resmi). Kamu cukup menyebutkan nama file latihanmu agar mentor memeriksanya.
+6. Kalau sudah siap, ketik **`ujian`**. Kerjakan di notebook/file di folder repo, lalu beri tahu mentor nama file-nya (atau tempel kode dan output-nya).
+7. Kalau nilainya ≥ 80% dan dua keputusanmu sudah dijelaskan, mentor menampilkan **blok YAML**. Setelah kamu setujui, mentor langsung menyimpannya (bagian 5).
+8. Mulai **percakapan baru** untuk resep berikutnya.
 
 ### Daftar command
 
@@ -282,22 +250,23 @@ keputusan: validated
 
 Blok ini disebut **Evidence Entry**, yaitu bukti bahwa kamu lulus.
 
-### Cara menyimpan (2 langkah)
+### Cara menyimpan (semi-otomatis dengan persetujuanmu)
 
-1. **Salin** seluruh blok itu. Klik tombol **Copy** di pojok kanan atas blok kode.
-2. **Klik dua kali `Simpan Progres.bat`** (di folder repo atau shortcut Desktop).
+1. Mentor menampilkan **seluruh** blok YAML Evidence Entry untuk kamu periksa.
+2. Pastikan file di `bukti:` sudah kamu simpan (`Ctrl+S`) di folder repo dengan nama yang sama persis.
+3. Balas dengan persetujuan (misalnya *"oke, simpan"*). Mentor otomatis menjalankan `tools/simpan.py` yang memeriksa rubrik, memperbarui `state.yaml` + `dashboard.md` + `state/evidence/`, lalu commit dan push ke GitHub.
 
-Jendela hitam menampilkan 6 langkah. Kalau muncul **✅ Progres tersimpan**, selesai! Tunggu sekitar 5 menit sebelum `cek progres`, karena GitHub butuh waktu untuk memperbarui.
+*(Jalur manual tetap tersedia: kamu bisa menyalin blok YAML lalu klik dua kali **`Simpan Progres.bat`** kapan saja.)*
 
-### Sebelum klik, pastikan
+### Sebelum setuju simpan, pastikan
 
-- ✅ File yang disebut di `bukti:` sudah **disimpan** (Ctrl+S) di folder repo.
+- ✅ File yang disebut di `bukti:` sudah **disimpan** (`Ctrl+S`) di folder repo.
 - ✅ Nama dan lokasi filenya **sama persis** dengan yang tertulis di `bukti:`, termasuk huruf besar-kecil.
-- ✅ Laptop terhubung internet.
+- ✅ Laptop terhubung internet (untuk push ke GitHub).
 
 ### Kalau muncul ❌ "Entri ditolak"
 
-Tenang, tidak ada yang rusak. Salin pesan errornya, tempel ke chat mentor, lalu minta mentor memperbaiki blok YAML-nya. Setelah itu, salin blok yang baru dan klik Simpan Progres lagi.
+Tenang, tidak ada yang rusak. Mentor akan menunjukkan pesan error dari script dan memperbaikinya bersamamu sebelum diminta konfirmasi ulang.
 
 ---
 
@@ -350,18 +319,17 @@ Saat kamu mengetik `cek progres`, mentor menampilkan dashboard. Contoh potongann
 
 ---
 
-## 7. Tips hemat ChatGPT Free
+## 7. Tips belajar efektif di Antigravity
 
-ChatGPT gratis punya beberapa batasan. Kebiasaan ini membuat belajarmu tetap lancar:
+Kebiasaan ini membuat belajarmu tetap terstruktur dan konsisten:
 
 | Kebiasaan | Kenapa |
 |---|---|
-| **Tempel kode sebagai teks**, jangan unggah file | Unggah file dibatasi sekitar 3 per hari |
-| **Buka chat baru untuk setiap resep** | Chat yang terlalu panjang membuat mentor lupa aturan |
-| Ketik **`teruskan`** bila jawaban terpotong | Jawaban panjang dipecah menjadi beberapa pesan |
-| Pakai **`Salin Dashboard.bat`** bila mentor tidak bisa membuka GitHub | Progres ditempel sebagai teks, tidak memakai kuota unggah |
-| Simpan kuota unggah untuk **tangkapan layar Power BI** di Fase 6 | Hanya itu yang benar-benar perlu diunggah |
-| Kalau muncul pesan **batas tercapai**, istirahat dulu | Batasnya pulih setelah beberapa jam. Sambil menunggu, ulangi latihan di notebook |
+| **Cukup sebutkan path file di `latihan/`** saat minta koreksi | Mentor membaca langsung isi notebook/kode secara read-only |
+| **Buka percakapan baru untuk setiap resep** | Menjaga konteks chat tetap bersih dan fokus pada satu resep |
+| **Tulis sendiri kode latihan & ujianmu** | Mentor tidak akan menuliskan jawaban ke file-mu; pemahaman muncul saat kamu mencoba sendiri |
+| **Gunakan `bingung`** kapan saja ada konsep yang terasa lompat | Mentor akan mengulang dengan analogi visual, tabel, atau contoh yang lebih kecil |
+| Ketik **`teruskan`** bila materi dibagi per subtopik | Menjaga bacaan tetap ringkas dan tidak menumpuk dalam satu pesan |
 
 ---
 
@@ -374,12 +342,10 @@ ChatGPT gratis punya beberapa batasan. Kebiasaan ini membuat belajarmu tetap lan
 | Setup Awal: *rejected* / *non-fast-forward* | Repo di GitHub tidak kosong. Hapus repo itu (Settings → paling bawah → Delete), buat ulang tanpa centang apa pun, lalu jalankan Setup Awal lagi |
 | Jendela login GitHub tidak muncul | Jalankan lagi Setup Awal; pastikan browser default bisa membuka github.com |
 | VS Code minta memasang *ipykernel* | Klik **Install** |
-| Mentor tidak bisa membuka GitHub | Pastikan repo **Public**. Klik dua kali `Salin Dashboard.bat`, lalu tempel (Ctrl+V) ke chat |
-| Simpan Progres: *bukti tidak ditemukan* | Simpan file dulu (Ctrl+S), dan cocokkan nama/lokasinya dengan `bukti:` |
-| Simpan Progres: *Clipboard kosong* | Salin dulu blok YAML dari mentor, baru klik Simpan Progres |
-| Simpan Progres: push gagal | Progresmu sudah tersimpan di laptop. Cek internet lalu klik Simpan Progres lagi untuk entri berikutnya, atau minta bantuan untuk menjalankan `git push` |
-| Mentor bilang progres berbeda dengan yang kamu ingat | Yang berlaku adalah dashboard di GitHub. Tunggu 5 menit setelah Simpan Progres, lalu `cek progres` lagi |
-| Mentor mulai aneh atau tidak mengikuti format | Buka chat baru di Project, lalu `cek progres` |
+| Mentor tidak mengenali command Dapur Data | Pastikan folder repo ini sudah dibuka sebagai **Active Workspace** di Antigravity (`AGENTS.md` dan `.agents/skills/` ada di sini) |
+| Simpan Progres: *bukti tidak ditemukan* | Simpan file dulu (`Ctrl+S`), dan cocokkan nama/lokasinya dengan `bukti:` |
+| Simpan Progres: push gagal | Progresmu sudah tersimpan di laptop. Cek internet lalu jalankan `git pull --rebase` dan `git push` |
+| Mentor tidak mengikuti format atau lupa konteks | Buka percakapan baru di workspace ini, lalu ketik `cek progres` |
 
 Kalau masih buntu, tempel pesan error lengkapnya ke chat mentor. Mentor bisa membantu membaca error.
 

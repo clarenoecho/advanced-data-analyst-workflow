@@ -13,7 +13,7 @@ otoritas: Di bawah roadmap (system/02_roadmap.md). Roadmap menentukan fase dan u
 - Setiap resep punya **id** yang sama persis dengan id di `state/state.yaml`. Kolom `modul` di Evidence Entry diisi id ini.
 - **Wajib** adalah daftar konsep yang harus diajarkan (`lanjut`) dan **semuanya** diujikan saat validasi (`ujian`). Ujian yang hanya mencakup sebagian daftar tidak boleh memvalidasi resep.
 - **Fokus ujian** memberi arah soal dan challenge sesuai `system/03_rubrik_validasi.md`.
-- **Alat** menyebut software yang dipakai di resep itu. **Semua alat di kurikulum ini gratis**, termasuk mentornya (ChatGPT Free). Fitur yang butuh langganan (Copilot, Power BI Service) hanya dipelajari sebagai konsep, dengan alternatif gratis untuk praktiknya.
+- **Alat** menyebut software yang dipakai di resep itu. **Semua alat di kurikulum ini gratis**, termasuk mentornya di Antigravity. Fitur yang butuh langganan (Copilot, Power BI Service) hanya dipelajari sebagai konsep, dengan alternatif gratis untuk praktiknya.
 - Setelah resep Validated, daftar wajibnya menjadi **cakupan retrieval review**.
 - Kurikulum hanya berubah dengan persetujuan Tasya, dicatat di `docs/changelog.md`.
 
@@ -366,7 +366,7 @@ otoritas: Di bawah roadmap (system/02_roadmap.md). Roadmap menentukan fase dan u
 # ✨ FASE 7 — AI-AUGMENTED ANALYTICS & CAPSTONE
 
 #### `ai_prompting` — Prompting untuk SQL & Analisis
-- **Alat:** ChatGPT Free (atau chatbot AI gratis lain)
+- **Alat:** Antigravity (atau chatbot AI gratis lain)
 - **Wajib:** cara kerja LLM secara singkat (memprediksi teks, bisa berhalusinasi); memberi konteks: skema tabel, contoh baris, definisi metrik; meminta query SQL/Pandas dengan asumsi eksplisit; prompting bertahap (rencana dulu, lalu kode); meminta penjelasan dan alternatif; menyimpan prompt yang berhasil sebagai template
 - **Fokus ujian:** menghasilkan query yang benar dengan bantuan AI untuk pertanyaan bisnis, beserta prompt dan revisinya
 

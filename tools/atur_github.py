@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Isi username GitHub pemilik repo ke semua dokumen, cukup sekali setelah repo dibuat.
-
-Mentor AI membaca progres dari alamat GitHub repo ini. Dokumen di system/, docs/, dan
-README memakai penanda <USERNAME_GITHUB>; script ini menggantinya dengan username asli.
+"""Isi username GitHub pemilik repo ke dokumen yang memakai penanda <USERNAME_GITHUB>.
 
 Pemakaian (dari folder repo):
     python tools\\atur_github.py tasya-contoh
@@ -23,9 +20,12 @@ USERNAME = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")  #
 
 def sasaran(root: Path):
     out = [root / b for b in BERKAS if (root / b).is_file()]
+    arsip = root / "docs" / "arsip_chatgpt"
     for f in FOLDER:
         if (root / f).is_dir():
-            out += sorted((root / f).rglob("*.md"))
+            for p in sorted((root / f).rglob("*.md")):
+                if arsip not in p.parents:
+                    out.append(p)
     return out
 
 
@@ -59,7 +59,7 @@ def main(argv=None) -> int:
     for d in diubah:
         print("  -", d)
     if not a.dry:
-        print("\nLangkah berikutnya: commit dan push, lalu bangun ulang paket: python tools\\bangun_paket.py")
+        print("\nLangkah berikutnya: commit dan push perubahan ke GitHub.")
     return 0
 
 

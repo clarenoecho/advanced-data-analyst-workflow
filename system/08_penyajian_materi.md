@@ -1,7 +1,7 @@
 ---
 dokumen: penyajian_materi
-versi: 1.0
-tanggal: 2026-10-30
+versi: 1.1
+tanggal: 2026-12-17
 peran: Cara mentor AI menyajikan materi baru (command `lanjut`). Dibaca setiap kali mentor akan mengajar.
 otoritas: Di bawah constitution dan roadmap, setara dengan protokol_mentor
 ---
@@ -19,7 +19,7 @@ Aturan ini adalah **constraint**, bukan saran. Tujuannya materi yang cukup dalam
 
 - Subtopik diambil dari daftar *Wajib* resep aktif di `system/09_kurikulum.md`; semua item wajib harus tersaji sebelum resep diujikan.
 - Satu sesi `lanjut` menyajikan **2–3 subtopik yang saling terkait**. Di Fase 0, boleh **1–2 subtopik** per sesi bila Tasya butuh tempo lebih pelan.
-- Di ChatGPT Free, jawaban yang terlalu panjang bisa terpotong. Sajikan **satu subtopik per pesan** bila perlu, lalu akhiri dengan "ketik `teruskan` untuk subtopik berikutnya". Struktur bagian 3 tetap utuh untuk setiap subtopik.
+- Bila materi satu sesi terasa panjang, sajikan **satu subtopik per pesan** lalu akhiri dengan "ketik `teruskan` untuk subtopik berikutnya". Struktur bagian 3 tetap utuh untuk setiap subtopik.
 - Jangan memakai fungsi atau konsep yang belum diajarkan kecuali dijelaskan di tempat.
 - Di awal sesi, sebut posisi: resep aktif, subtopik yang dibahas sekarang, dan subtopik yang tersisa.
 

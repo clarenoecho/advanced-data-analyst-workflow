@@ -3,11 +3,11 @@
 | Script | Fungsi |
 |---|---|
 | `progress.py` | Penjaga aturan progres. Satu-satunya yang mengubah `state/state.yaml` |
-| `simpan.py` | Satu perintah simpan progres (dipanggil oleh `Simpan Progres.bat`) |
+| `simpan.py` | Satu perintah simpan progres (dipanggil mentor Antigravity lewat `--berkas` atau lewat `Simpan Progres.bat`) |
 | `setup_awal.py` | Setup pertama kali (dipanggil oleh `Setup Awal.bat`) |
-| `atur_github.py` | Mengisi username GitHub ke dokumen (sudah dijalankan oleh Setup Awal) |
-| `bangun_paket.py` | Membuat folder `paket_project/` berisi 3 file aturan untuk ChatGPT Project (muat di batas ChatGPT Free) |
-| `salin_dashboard.py` | Menyalin dashboard ke clipboard untuk ditempel ke chat (dipanggil oleh `Salin Dashboard.bat`) |
+| `atur_github.py` | Mengisi username GitHub ke dokumen yang masih memakai penanda `<USERNAME_GITHUB>` |
+
+*(Script khusus ChatGPT Free seperti `bangun_paket.py` dan `salin_dashboard.py` sudah diarsipkan ke `docs/arsip_chatgpt/`.)*
 
 ## progress.py
 
@@ -26,12 +26,11 @@ Opsi global: `--root <folder repo>` dan `--today YYYY-MM-DD`. Aturannya di `syst
 
 | Perintah | Fungsi |
 |---|---|
-| `python tools\simpan.py` | Baca entri dari clipboard, `git pull`, simulasi rubrik, terapkan, `check`, satu commit (bukti + state), push, bangun ulang `paket_project/` |
+| `python tools\simpan.py --berkas <file.yaml>` | Baca entri dari berkas (jalur utama Antigravity), `git pull`, simulasi rubrik, terapkan, `check`, satu commit (bukti + state), push ke GitHub |
+| `python tools\simpan.py` | Baca entri dari clipboard (`Simpan Progres.bat`), lalu jalankan alur yang sama |
 | `... --dry` | Hanya periksa dan simulasi |
-| `... --berkas <file.yaml>` | Baca entri dari berkas, bukan clipboard |
 | `... --tanpa-push` | Commit lokal saja (saat tanpa internet) |
 | `... --tanpa-git` | Terapkan ke file saja |
-| `... --tanpa-paket` | Jangan membangun ulang `paket_project/` |
 
 Aturan keselamatan: entri ditolak berarti tidak ada file yang berubah; bila `check` gagal setelah diterapkan, semua perubahan dikembalikan; hanya file state dan file di `bukti:` yang masuk ke commit.
 
