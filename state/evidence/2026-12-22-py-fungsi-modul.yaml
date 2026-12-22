@@ -1,0 +1,19 @@
+id: 2026-12-22-py-fungsi-modul
+modul: py_fungsi_modul
+tanggal: 2026-12-22
+jenis: validasi
+skor_persen: 100
+mode_ai: review
+level_soal: "4 soal L1/L2, challenge L2"
+bukti:
+  - latihan/0_python_dasar/05_ujian_fungsi_modul.ipynb
+  - latihan/0_python_dasar/modul_logistik.py
+pemahaman: >
+  Keputusan 1: Memperpanjang docstring pada fungsi di modul_logistik.py
+  (mencantumkan ringkasan, parameter beserta key yang dibutuhkan, dan format
+  return) agar dokumentasi modul lebih jelas dibaca dan mudah dipakai ulang.
+
+  Keputusan 2: Menghapus variabel perantara total_biaya_kirim pada
+  hitung_total_biaya dan langsung mengembalikan hasil perhitungan dengan
+  return, karena nilainya hanya dipakai sekali sehingga kode lebih ringkas.
+keputusan: validated

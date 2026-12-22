@@ -1,5 +1,5 @@
 <!-- DIHASILKAN OTOMATIS oleh tools/progress.py dari state/state.yaml. JANGAN DIEDIT MANUAL. -->
-Diperbarui: 2026-12-04
+Diperbarui: 2026-12-22
 
 ```text
 🍳 DAPUR DATA: ADVANCED DATA ANALYST
@@ -15,8 +15,8 @@ Diperbarui: 2026-12-04
 ├── 🥄 Variabel, Tipe Data & Operator               🍽️ TERSAJI
 ├── 🥄 Percabangan & Perulangan                     🍽️ TERSAJI
 ├── 🥄 List, Tuple, Dictionary & Set                🍽️ TERSAJI
-├── 🥄 Fungsi & Modul                               🔥 SEDANG DIMASAK ◀
-├── 🥄 Error Handling & File I/O                    🔒 TERKUNCI
+├── 🥄 Fungsi & Modul                               🍽️ TERSAJI
+├── 🥄 Error Handling & File I/O                    🔥 SEDANG DIMASAK ◀
 ├── 🥄 Virtual Environment, pip, Git & GitHub       🔒 TERKUNCI
 ├── 🥄 OOP Dasar                                    ⏭️ OPSIONAL
 └── 🎁 MINI PROJECT: BUKU RESEP DIGITAL (CLI)       🔒 TERKUNCI
@@ -65,11 +65,11 @@ Diperbarui: 2026-12-04
 
 ═══════════════════════════════════════════════════════
 
-🔥 RESEP AKTIF      : Fungsi & Modul
-➡️ RESEP BERIKUTNYA : Error Handling & File I/O
-🏆 HIDANGAN TERAKHIR: List, Tuple, Dictionary & Set — 🍽️ TERSAJI
+🔥 RESEP AKTIF      : Error Handling & File I/O
+➡️ RESEP BERIKUTNYA : Virtual Environment, pip, Git & GitHub
+🏆 HIDANGAN TERAKHIR: Fungsi & Modul — 🍽️ TERSAJI
 
 📍 POSISI SEKARANG
-FASE 0 → Fungsi & Modul
+FASE 0 → Error Handling & File I/O
 ═══════════════════════════════════════════════════════
 ```

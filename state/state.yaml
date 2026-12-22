@@ -27,12 +27,12 @@
 # ============================================================================
 
 versi_skema: 1
-diperbarui: 2026-12-04
+diperbarui: 2026-12-22
 pemain: Tasya
 target: Advanced Data Analyst
-posisi_saat_ini: {fase: 0, modul: py_fungsi_modul, quest: null}
-quest_berikutnya: py_error_file
-kemenangan_terbaru: py_struktur_data
+posisi_saat_ini: {fase: 0, modul: py_error_file, quest: null}
+quest_berikutnya: py_venv_git
+kemenangan_terbaru: py_fungsi_modul
 fase:
 - id: 0
   nama: PYTHON DASAR
@@ -62,8 +62,13 @@ fase:
     tanggal_validasi: 2026-12-04
     review_berikutnya: 2026-12-11
     evidence: [2026-12-04-py-struktur-data-ulang]
-  - {id: py_fungsi_modul, nama: Fungsi & Modul, status: aktif}
-  - {id: py_error_file, nama: Error Handling & File I/O, status: belum}
+  - id: py_fungsi_modul
+    nama: Fungsi & Modul
+    status: validated
+    tanggal_validasi: 2026-12-22
+    review_berikutnya: 2026-12-29
+    evidence: [2026-12-22-py-fungsi-modul]
+  - {id: py_error_file, nama: Error Handling & File I/O, status: aktif}
   - {id: py_venv_git, nama: 'Virtual Environment, pip, Git & GitHub', status: belum}
   - {id: py_oop, nama: OOP Dasar, status: belum, opsional: true}
   - {id: porto_0, nama: 'Mini Project: Buku Resep Digital (CLI)', tipe: portfolio, status: belum}
