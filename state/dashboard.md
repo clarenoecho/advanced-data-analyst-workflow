@@ -1,5 +1,5 @@
 <!-- DIHASILKAN OTOMATIS oleh tools/progress.py dari state/state.yaml. JANGAN DIEDIT MANUAL. -->
-Diperbarui: 2026-12-22
+Diperbarui: 2026-12-29
 
 ```text
 🍳 DAPUR DATA: ADVANCED DATA ANALYST
@@ -16,8 +16,8 @@ Diperbarui: 2026-12-22
 ├── 🥄 Percabangan & Perulangan                     🍽️ TERSAJI
 ├── 🥄 List, Tuple, Dictionary & Set                🍽️ TERSAJI
 ├── 🥄 Fungsi & Modul                               🍽️ TERSAJI
-├── 🥄 Error Handling & File I/O                    🔥 SEDANG DIMASAK ◀
-├── 🥄 Virtual Environment, pip, Git & GitHub       🔒 TERKUNCI
+├── 🥄 Error Handling & File I/O                    🍽️ TERSAJI
+├── 🥄 Virtual Environment, pip, Git & GitHub       🔥 SEDANG DIMASAK ◀
 ├── 🥄 OOP Dasar                                    ⏭️ OPSIONAL
 └── 🎁 MINI PROJECT: BUKU RESEP DIGITAL (CLI)       🔒 TERKUNCI
 
@@ -65,11 +65,11 @@ Diperbarui: 2026-12-22
 
 ═══════════════════════════════════════════════════════
 
-🔥 RESEP AKTIF      : Error Handling & File I/O
-➡️ RESEP BERIKUTNYA : Virtual Environment, pip, Git & GitHub
-🏆 HIDANGAN TERAKHIR: Fungsi & Modul — 🍽️ TERSAJI
+🔥 RESEP AKTIF      : Virtual Environment, pip, Git & GitHub
+➡️ RESEP BERIKUTNYA : Mini Project: Buku Resep Digital (CLI)
+🏆 HIDANGAN TERAKHIR: Error Handling & File I/O — 🍽️ TERSAJI
 
 📍 POSISI SEKARANG
-FASE 0 → Error Handling & File I/O
+FASE 0 → Virtual Environment, pip, Git & GitHub
 ═══════════════════════════════════════════════════════
 ```

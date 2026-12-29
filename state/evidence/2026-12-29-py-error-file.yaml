@@ -1,0 +1,51 @@
+id: 2026-12-29-py-error-file
+modul: py_error_file
+tanggal: 2026-12-29
+jenis: validasi
+skor_persen: 93
+mode_ai: review
+level_soal: "2 soal L1, 2 soal L2, challenge L2"
+cakupan:
+  - membaca traceback
+  - try/except/else/finally
+  - exception umum
+  - raise
+  - open dengan mode r/w/a dan with
+  - encoding="utf-8"
+  - pathlib.path
+  - modul csv
+  - modul json
+ujian:
+  soal:
+    - level: L1
+      pertanyaan: "Membaca traceback IndexError & mengidentifikasi 5 exception umum"
+      skor: 62
+    - level: L1
+      pertanyaan: "pathlib.Path, open() r/w/a dengan with, dan encoding='utf-8'"
+      skor: 100
+    - level: L2
+      pertanyaan: "Fungsi validasi diskon dengan raise & loop try/except/else/finally"
+      skor: 85
+    - level: L2
+      pertanyaan: "csv.reader vs csv.DictReader & konversi tipe dengan json.dump/load"
+      skor: 100
+  challenge:
+    level: L2
+    deskripsi: "Audit pesanan buku: tulis CSV, baca dengan DictReader, pisahkan baris rusak, simpan laporan ke JSON"
+    skor: 100
+bukti:
+  - latihan/0_python_dasar/06_ujian_error_file.ipynb
+pemahaman: >
+  Keputusan 1: Menaruh try/except ValueError di dalam loop terpisah dari
+  except FileNotFoundError di luar loop, supaya jika satu baris rusak program
+  tetap melanjutkan pemrosesan baris berikutnya, sementara jika file tidak
+  ditemukan proses langsung ditangani sekali dengan pesan yang jelas.
+
+  Keputusan 2: Menghitung total_pesanan_valid, total_buku_terjual, dan
+  total_pendapatan langsung dari list valid setelah loop selesai (bukan memakai
+  variabel penghitung di dalam loop), agar logika lebih sederhana dan angka
+  ringkasan dijamin konsisten dengan isi list pesanan_valid.
+kesalahan:
+  - "exception umum: tertukar TypeError ('50' + 10) dan ValueError (int('kosong'))"
+  - "try/except/else/finally: lupa memisahkan print hasil ke blok else pada Soal 3"
+keputusan: validated
