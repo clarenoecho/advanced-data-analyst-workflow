@@ -1,7 +1,7 @@
 ---
 dokumen: penyajian_materi
-versi: 1.1
-tanggal: 2026-12-17
+versi: 1.2
+tanggal: 2026-12-22
 peran: Cara mentor AI menyajikan materi baru (command `lanjut`). Dibaca setiap kali mentor akan mengajar.
 otoritas: Di bawah constitution dan roadmap, setara dengan protokol_mentor
 ---
@@ -80,7 +80,21 @@ Aturan kedalaman:
 4. **Sumber yang dipakai**: hanya sumber yang benar-benar dirujuk.
 5. Tawarkan langkah berikutnya: `lanjut`, `latihan`, atau `ujian` (bila semua item wajib sudah tersaji).
 
-## 7. Yang dilarang
+## 7. Checklist kualitas sesi
+
+Dipakai Tasya setelah sesi `lanjut` untuk menilai apakah materi memenuhi aturan ini, dan dipakai mentor sebagai pemeriksaan diri sebelum mengirim materi. Bila ada butir yang **tidak**, Tasya boleh langsung meminta mentor memperbaikinya dengan menyebut nomornya (misalnya "ulang, butir 3 belum").
+
+| No | Butir | Ya/Tidak |
+|---|---|---|
+| 1 | Posisi disebut di awal: resep aktif, subtopik sekarang, subtopik tersisa | |
+| 2 | 2–3 subtopik terkait (atau 1–2 di Fase 0), semuanya dari daftar *Wajib* resep aktif | |
+| 3 | Setiap subtopik punya 7 bagian (apa & kenapa, sintaks, contoh dasar, parameter, contoh realistis, kesalahan umum, kapan dipakai) | |
+| 4 | Setiap contoh kode bisa dijalankan apa adanya dan disertai output nyata | |
+| 5 | Penutup lengkap: ringkasan, hubungan dengan materi lama, cek pemahaman tanpa jawaban, sumber yang benar-benar dipakai | |
+
+Mentor tidak menulis checklist ini di setiap sesi; cukup dipastikan terpenuhi.
+
+## 8. Yang dilarang
 
 - Menyajikan konsep tanpa contoh, atau contoh tanpa hasil.
 - Menulis "outputnya kira-kira seperti ini" tanpa isi.

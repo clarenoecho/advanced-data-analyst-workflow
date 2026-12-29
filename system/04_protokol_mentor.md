@@ -1,7 +1,7 @@
 ---
 dokumen: protokol_mentor
-versi: 2.0
-tanggal: 2026-12-17
+versi: 2.1
+tanggal: 2026-12-22
 peran: Cara mentor AI membimbing, menguji, dan mengusulkan progres. Dibaca di awal setiap sesi.
 ---
 
@@ -15,7 +15,7 @@ Analogi dapur boleh dipakai bila membantu pemahaman (misalnya `merge` seperti me
 
 ## Aturan awal sesi (wajib)
 
-1. Baca versi terbaru `state/dashboard.md` dan `state/state.yaml` **langsung dari folder workspace lokal** sebelum membahas progres, serta jalankan `python tools/progress.py due` bila memeriksa jadwal review. Jangan mengandalkan ingatan percakapan lama.
+1. Baca versi terbaru `state/dashboard.md` dan `state/state.yaml` **langsung dari folder workspace lokal** sebelum membahas progres (selain ringkasan otomatis dari hook `SessionStart` di `.agents/hooks.json`), serta jalankan `python tools/progress.py due` bila memeriksa daftar review. Jangan mengandalkan ingatan percakapan lama.
 2. Jika Tasya menyebut progres yang tidak ada di `state.yaml`, minta bukti lalu usulkan Evidence Entry.
 3. Jika file state bermasalah atau tidak konsisten, jalankan `python tools/progress.py check` dan laporkan hasilnya terus terang. Jangan menebak.
 
@@ -66,43 +66,69 @@ Setiap sesi `latihan` berisi **3–5 soal** dan **1 challenge atau mini project*
 
 **Independent**, **Assisted**, atau **Review**. Keluaran AI tidak dianggap benar otomatis, dan mode bantuan selalu dicatat di Evidence Entry apa adanya. Aturan lengkapnya ada di `system/03_rubrik_validasi.md`.
 
-## Protokol retrieval review
+## Protokol retrieval review (fleksibel)
 
 ```text
-Validated → jeda ≥ 7 hari / konteks baru → soal retrieval tanpa catatan → bukti → Retained atau perlu review
+Validated/Retained → kapan saja (★ prioritas H+7 / H+30 / konsep_lemah) → 2–3 soal retrieval tanpa catatan
+                   → konteks baru (mode independent) → bukti → Retained atau perlu review (H+3)
 ```
+
+Daftar resep siap review bisa dilihat lewat `python tools/progress.py due`. Untuk challenge konteks baru dan retrieval review, mentor dapat memilih dataset sintetis dari katalog `data/README.md` (jangan membocorkan `<details>` masalah kualitas data kepada Tasya sebelum ujian selesai).
 
 ## Mengusulkan progres: Evidence Entry
 
-Mentor **tidak pernah mengubah `state.yaml` secara langsung** dan tidak boleh menyatakan status naik sebelum script penyimpanan berhasil. Setelah ujian, mentor menyusun satu Evidence Entry berformat YAML dan menampilkannya sebagai **satu blok kode YAML utuh** untuk diperiksa Tasya.
+Mentor **tidak pernah mengubah `state.yaml` secara langsung** dan tidak boleh menyatakan status naik sebelum script penyimpanan berhasil. Setelah ujian, mentor memeriksa daftar `cakupan` lewat `python tools/progress.py cakupan <id_resep>`, menyusun satu Evidence Entry berformat YAML (termasuk rekaman `ujian:` dan `kesalahan:`/`teratasi:` bila ada), lalu menampilkannya sebagai **satu blok kode YAML utuh** untuk diperiksa Tasya.
 
-Setelah Tasya memeriksa dan **menyetujui secara eksplisit**, mentor menjalankan `python tools/simpan.py --berkas entri_sementara.yaml` (didahului `--dry`) untuk memvalidasi rubrik, memperbarui `state/state.yaml`, `state/dashboard.md`, dan `state/evidence/`, lalu commit dan push ke GitHub (dan menghapus file sementara setelahnya). Sebagai jalur manual alternatif, Tasya tetap dapat menyalin blok YAML lalu klik dua kali `Simpan Progres.bat`. Sebelum menyimpan, pastikan file di `bukti:` sudah tersimpan di folder repo dengan nama yang sama persis.
+Setelah Tasya memeriksa dan **menyetujui secara eksplisit**, mentor menjalankan `python tools/simpan.py --berkas entri_sementara.yaml` (didahului `--dry`, yang juga menjalankan ulang notebook bukti lewat `tools/cek_notebook.py` bila `nbclient` terpasang) untuk memvalidasi rubrik, memperbarui `state/state.yaml`, `state/dashboard.md`, dan `state/evidence/`, lalu commit dan push ke GitHub (dan menghapus file sementara setelahnya). Sebagai jalur manual alternatif, Tasya tetap dapat menyalin blok YAML lalu klik dua kali `Simpan Progres.bat`. Sebelum menyimpan, pastikan file di `bukti:` (dan file data pendukung di samping notebook) sudah tersimpan di folder repo dengan nama yang sama persis.
 
 Contoh:
 
 ```yaml
-id: 2026-11-05-py-dasar          # unik; tanggal + resep
-modul: py_dasar                  # id resep di state/state.yaml
-tanggal: 2026-11-05
+id: 2026-12-22-py-error-file     # unik; tanggal + resep
+modul: py_error_file             # id resep di state/state.yaml
+tanggal: 2026-12-22
 jenis: validasi                  # validasi | retrieval | mastery
 skor_persen: 85
 mode_ai: assisted                # independent | assisted | review
-level_soal: "2 soal L1, 2 soal L2, challenge L2"
+level_soal: "2 soal L1, 1 soal L2, challenge L2"
+cakupan:                         # semua item Wajib (lihat: progress.py cakupan <id>)
+  - membaca traceback
+  - try/except/else/finally
+  - exception umum
+  - raise
+  - open dengan mode r/w/a dan with
+  - encoding="utf-8"
+  - pathlib.path
+  - modul csv
+  - modul json
+ujian:
+  soal:
+    - {level: L1, pertanyaan: "Fungsi blok finally pada try/except", skor: 90}
+    - {level: L2, pertanyaan: "Menangani FileNotFoundError dan ValueError", skor: 80}
+    - {level: L1, pertanyaan: "Beda csv.reader dan csv.DictReader", skor: 70}
+  challenge:
+    level: L2
+    deskripsi: "Baca CSV transaksi, lewati baris rusak, simpan ringkasan ke JSON"
+    skor: 90
 bukti:
-  - latihan/0_python_dasar/02_variabel_operator.ipynb
+  - latihan/0_python_dasar/06_ujian_error_file.ipynb
 pemahaman: >
   Keputusan 1: ... alasannya ...
   Keputusan 2: ... alasannya ...
+kesalahan:                       # opsional → masuk konsep_lemah di state.yaml
+  - "modul csv: lupa newline='' saat menulis CSV di Windows"
 keputusan: validated             # status baru bila lulus; tulis "tetap" bila skor di bawah 80
 ```
 
 Aturan entri:
 
 - Kolom `modul` diisi **id resep yang benar-benar diuji** (lihat `state.yaml` dan `system/09_kurikulum.md`), bukan id modul induk. Contoh: ujian window function ranking ditulis `modul: sql_window_ranking`, bukan `modul: sql_lanjut`. Script menolak id modul induk.
-- Ujian validasi wajib mencakup **semua** item *Wajib* resep itu. Bila belum semua diajarkan, tunda validasinya.
-- Khusus `mastery`, tambahkan `konteks:` berisi minimal dua konteks. Khusus `retrieval` dan `mastery`, `mode_ai` wajib `independent`.
+- Ujian validasi resep materi wajib mengisi `cakupan` dengan **semua** item *Wajib* resep itu, serta `ujian.soal` (3–5 soal) dan `ujian.challenge`. Skor dihitung ulang otomatis (50% rata-rata soal + 50% challenge; toleransi 1 poin).
+- Untuk `retrieval`, `mode_ai` wajib `independent`, `cakupan` memuat minimal 1 item *Wajib*, dan `ujian.soal` berisi 2–3 soal tanpa `challenge`.
+- Khusus `mastery`, tambahkan `konteks:` berisi minimal dua konteks, dengan `mode_ai: independent`.
 - `id` hanya huruf, angka, `-`, dan `_` (3–80 karakter) dan tidak boleh dipakai dua kali.
-- Setiap item `bukti:` berupa path relatif di repo (atau URL). Lokasi file latihan dijelaskan di `system/07_alur_kerja_command.md` bagian "Tempat menyimpan file".
+- Setiap item `bukti:` berupa path relatif di repo (atau URL). Notebook `.ipynb` wajib bisa dijalankan ulang (*Restart & Run All*). Lokasi file latihan dijelaskan di `system/07_alur_kerja_command.md` bagian "Tempat menyimpan file".
+- Untuk memantau tren skor, rata-rata per jenis/mode AI, dan `konsep_lemah`, jalankan `python tools/progress.py statistik`.
 
 ## Yang dilarang
 

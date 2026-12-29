@@ -16,6 +16,8 @@ from pathlib import Path
 
 import yaml
 
+from bantuan_uji import lengkapi
+
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("simpan", ROOT / "tools" / "simpan.py")
 S = importlib.util.module_from_spec(spec)
@@ -66,6 +68,7 @@ class Base(unittest.TestCase):
         git(self.work, "init", "-b", "main")
         siapkan_identitas(self.work)
         shutil.copytree(FIXTURE, self.work / "state")
+        shutil.copytree(ROOT / "tests" / "fixtures" / "system", self.work / "system")
         (self.work / "latihan").mkdir()
         (self.work / "latihan" / "bukti.ipynb").write_text("{}", encoding="utf-8")
         (self.work / "README.md").write_text("awal\n", encoding="utf-8")
@@ -88,11 +91,13 @@ class Base(unittest.TestCase):
             "keputusan": "validated",
         }
         e.update(kw)
+        e = lengkapi(e, kw)
         isi = yaml.safe_dump(e, allow_unicode=True, sort_keys=False)
         return f"Berikut entrinya:\n```yaml\n{isi}```\n"
 
     def jalankan(self, teks=None, **kw):
         kw.setdefault("bangun", False)
+        kw.setdefault("cek_nb", False)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             kode = S.proses(self.work, self.teks() if teks is None else teks, self.today, **kw)
@@ -222,6 +227,21 @@ class TestSimpan(Base):
         with self.assertRaises(S.P.StateError):
             self.jalankan()
 
+    def test_cek_notebook_gagal_menolak_tanpa_ubah_file(self):
+        sebelum = (self.work / "state" / "state.yaml").read_bytes()
+        n = self.jumlah_commit()
+        with self.assertRaisesRegex(S.P.StateError, "Notebook bukti tidak bisa dijalankan ulang"):
+            self.jalankan(cek_nb=True, pemeriksa_nb=lambda rel: (False, "sel error"))
+        self.assertEqual((self.work / "state" / "state.yaml").read_bytes(), sebelum)
+        self.assertEqual(self.jumlah_commit(), n)
+
+    def test_cek_notebook_lolos(self):
+        dipanggil = []
+        kode, keluar = self.jalankan(cek_nb=True, pemeriksa_nb=lambda rel: (dipanggil.append(rel.as_posix()) or True, "lolos"))
+        self.assertEqual(kode, 0)
+        self.assertEqual(dipanggil, ["latihan/bukti.ipynb"])
+        self.assertIn("notebook latihan/bukti.ipynb: lolos", keluar)
+
 
 class TestCli(Base):
     def test_main_dari_berkas(self):
@@ -230,7 +250,7 @@ class TestCli(Base):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             kode = S.main(["--root", str(self.work), "--berkas", str(berkas), "--today", "2026-11-01",
-                           "--tanpa-paket", "--tidak-buka"])
+                           "--tanpa-paket", "--tidak-buka", "--tanpa-cek-notebook"])
         self.assertEqual(kode, 0, out.getvalue())
         self.assertEqual(self.status_item("py_setup"), "validated")
 

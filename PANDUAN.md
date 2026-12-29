@@ -142,7 +142,7 @@ Jika sewaktu-waktu ingin menyimpan Evidence Entry secara manual lewat clipboard,
 
 ## 3. Menyiapkan mentor di Antigravity (sekali saja)
 
-Tidak perlu mengunggah file aturan atau menempelkan prompt panjang lagi! Semuanya sudah tertanam di dalam folder repo lewat **`AGENTS.md`** dan **`.agents/skills/dapur-data-mentor/SKILL.md`**.
+Tidak perlu mengunggah file aturan atau menempelkan prompt panjang lagi! Semuanya sudah tertanam di dalam folder repo lewat **`AGENTS.md`**, hook `SessionStart` (`.agents/hooks.json`), dan 3 skill modular di **`.agents/skills/`** (`mentor-progres`, `mentor-materi`, `mentor-evaluasi`).
 
 ### Langkah 1: Buka folder repo sebagai Active Workspace
 
@@ -222,9 +222,9 @@ Beri nomor di depan nama file supaya urut, misalnya `01_setup.ipynb`, `02_variab
 4. Tulis kode di sel, lalu tekan **Shift+Enter** untuk menjalankannya.
 5. Simpan dengan **Ctrl+S**.
 
-### Review berkala
+### Review fleksibel
 
-Setelah sebuah resep lulus, mentor akan menjadwalkan **review** 7 hari kemudian (dan sekali lagi sekitar 30 hari kemudian). Review berisi 2–3 soal singkat tanpa membuka catatan. Kalau lulus, statusnya naik menjadi 📖 **Resep Hafal**. Kalau `cek progres` menyebut ada review jatuh tempo, ketik `review`.
+Setelah sebuah resep lulus, mentor akan menjadwalkan **review** sebagai prioritas `★` 7 hari kemudian (dan sekali lagi sekitar 30 hari kemudian). Namun kamu bebas me-review resep yang sudah selesai **kapan saja** tanpa wajib menunggu jeda 7 hari. Review berisi 2–3 soal singkat tanpa membuka catatan (prioritas pada `konsep_lemah`). Kalau lulus, statusnya naik menjadi 📖 **Resep Hafal**. Ketik `review` kapan pun ingin mengulang resep lama.
 
 ---
 
@@ -342,7 +342,7 @@ Kebiasaan ini membuat belajarmu tetap terstruktur dan konsisten:
 | Setup Awal: *rejected* / *non-fast-forward* | Repo di GitHub tidak kosong. Hapus repo itu (Settings → paling bawah → Delete), buat ulang tanpa centang apa pun, lalu jalankan Setup Awal lagi |
 | Jendela login GitHub tidak muncul | Jalankan lagi Setup Awal; pastikan browser default bisa membuka github.com |
 | VS Code minta memasang *ipykernel* | Klik **Install** |
-| Mentor tidak mengenali command Dapur Data | Pastikan folder repo ini sudah dibuka sebagai **Active Workspace** di Antigravity (`AGENTS.md` dan `.agents/skills/` ada di sini) |
+| Mentor tidak mengenali command Dapur Data | Pastikan folder repo ini sudah dibuka sebagai **Active Workspace** di Antigravity (`AGENTS.md` dan `.agents/` ada di sini) |
 | Simpan Progres: *bukti tidak ditemukan* | Simpan file dulu (`Ctrl+S`), dan cocokkan nama/lokasinya dengan `bukti:` |
 | Simpan Progres: push gagal | Progresmu sudah tersimpan di laptop. Cek internet lalu jalankan `git pull --rebase` dan `git push` |
 | Mentor tidak mengikuti format atau lupa konteks | Buka percakapan baru di workspace ini, lalu ketik `cek progres` |

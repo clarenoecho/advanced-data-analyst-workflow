@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from bantuan_uji import lengkapi
+
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("progress", ROOT / "tools" / "progress.py")
 P = importlib.util.module_from_spec(spec)
@@ -31,6 +33,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         shutil.copytree(FIXTURE, self.tmp / "state")
+        shutil.copytree(ROOT / "tests" / "fixtures" / "system", self.tmp / "system")
         (self.tmp / "latihan").mkdir()
         (self.tmp / "latihan" / "bukti.ipynb").write_text("{}", encoding="utf-8")
         self.repo = P.Repo(self.tmp)
@@ -50,6 +53,7 @@ class Base(unittest.TestCase):
             "keputusan": "validated",
         }
         e.update(kw)
+        e = lengkapi(e, kw)
         p = (dir or self.tmp) / f"{e['id']}.yaml"
         p.write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False), encoding="utf-8")
         return p
@@ -224,13 +228,11 @@ class TestFaseDanOpsional(Base):
 
 
 class TestRetensi(Base):
-    def test_retrieval_jeda_dan_retained(self):
+    def test_retrieval_fleksibel_dan_retained(self):
         self.apply()  # py_setup validated 2026-11-01
-        with self.assertRaises(P.StateError):
-            self.apply(modul="py_setup", jenis="retrieval", mode_ai="independent",
-                       tanggal=D(2026, 11, 5), keputusan="retained", today=D(2026, 11, 5))
+        # review fleksibel: boleh dilakukan sebelum jeda 7 hari
         self.apply(modul="py_setup", jenis="retrieval", mode_ai="independent", pemahaman=None,
-                   tanggal=D(2026, 11, 8), keputusan="retained", today=D(2026, 11, 8))
+                   tanggal=D(2026, 11, 5), keputusan="retained", today=D(2026, 11, 5))
         it = self.item("py_setup")
         self.assertEqual(it["status"], "retained")
         self.assertEqual(it["review_berikutnya"], D(2026, 12, 1))
@@ -277,6 +279,20 @@ class TestDueDanDashboard(Base):
         self.assertEqual(P.due(data, D(2026, 11, 7)), [])
         jatuh = P.due(data, D(2026, 11, 8))
         self.assertEqual([i["id"] for i, _ in jatuh], ["py_setup"])
+
+    def test_due_cli_menampilkan_bintang_prioritas(self):
+        self.apply()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = P.main(["--root", str(self.tmp), "--today", "2026-11-05", "due"])
+        self.assertEqual(rc, 0)
+        self.assertIn("py_setup", out.getvalue())
+        self.assertNotIn("★ Setup: Python", out.getvalue())
+        out2 = io.StringIO()
+        with contextlib.redirect_stdout(out2):
+            rc2 = P.main(["--root", str(self.tmp), "--today", "2026-11-08", "due"])
+        self.assertEqual(rc2, 0)
+        self.assertIn("★ Setup: Python", out2.getvalue())
 
     def test_dashboard_memuat_elemen_wajib(self):
         data, _ = self.repo.load()

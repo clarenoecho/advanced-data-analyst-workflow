@@ -13,7 +13,7 @@ Lihat dashboard yang dibuat otomatis dari state: [`state/dashboard.md`](state/da
 
 ## 📖 Tentang
 
-Repo ini adalah **sumber kebenaran** sebuah sistem belajar yang dijalankan bersama mentor AI di **Antigravity** (`AGENTS.md` + `.agents/skills/dapur-data-mentor/SKILL.md`). Mentor mengajar, membaca file latihan lokal (read-only), dan menguji; progres dicatat di file, bukan di ingatan AI, dan hanya berubah lewat bukti yang lolos pemeriksaan script.
+Repo ini adalah **sumber kebenaran** sebuah sistem belajar yang dijalankan bersama mentor AI di **Antigravity** (`AGENTS.md`, hook `SessionStart` di `.agents/hooks.json`, dan 3 skill modular di `.agents/skills/`). Mentor mengajar, membaca file latihan lokal (read-only), dan menguji; progres dicatat di file, bukan di ingatan AI, dan hanya berubah lewat bukti yang lolos pemeriksaan script.
 
 Temanya **dapur**: setiap fase adalah satu bagian dapur, setiap materi adalah satu **resep**, ujian adalah **mencicip**, dan setiap fase yang lulus menaikkan **pangkat**, dari Trainee Dapur sampai **Head Chef**.
 
@@ -63,7 +63,7 @@ Rinciannya di [`system/02_roadmap.md`](system/02_roadmap.md) dan [`system/09_kur
 ```text
 advanced-data-analyst-workflow/
 ├── AGENTS.md            aturan utama mentor Antigravity (workspace-scoped)
-├── .agents/skills/      skill mentor Dapur Data (dapur-data-mentor)
+├── .agents/             hook SessionStart & 3 skill modular (mentor-progres, mentor-materi, mentor-evaluasi)
 ├── PANDUAN.md           panduan lengkap untuk Tasya
 ├── Setup Awal.bat       dijalankan sekali di awal
 ├── Simpan Progres.bat   cadangan manual untuk menyimpan Evidence Entry dari clipboard
@@ -71,9 +71,9 @@ advanced-data-analyst-workflow/
 ├── state/               state.yaml · dashboard.md · evidence/
 ├── latihan/             notebook dan file latihan per fase
 ├── portfolio/           proyek portfolio, satu folder per proyek
-├── data/                dataset bersama
-├── tools/               progress.py, simpan.py, dan script pendukung
-├── tests/               tes otomatis
+├── data/                bank dataset sintetis bersama (katalog: data/README.md)
+├── tools/               progress.py, simpan.py, cek_notebook.py, buat_dataset.py, dan pendukung
+├── tests/               tes otomatis & uji konsistensi
 └── docs/                panduan Antigravity, sumber riset, changelog, arsip_chatgpt/
 ```
 
@@ -84,7 +84,11 @@ python tools\simpan.py --berkas entri.yaml  # jalur utama Antigravity (setelah d
 python tools\simpan.py                     # sama dengan klik dua kali Simpan Progres.bat
 python tools\progress.py check             # periksa konsistensi state
 python tools\progress.py dashboard         # tampilkan dashboard
-python tools\progress.py due               # review yang jatuh tempo
+python tools\progress.py due               # daftar resep siap review (★ prioritas)
+python tools\progress.py cakupan <id>      # daftar item Wajib resep untuk kolom cakupan:
+python tools\progress.py statistik         # tren skor, rata-rata, & konsep lemah
+python tools\cek_notebook.py               # jalankan ulang notebook bukti format baru
+python tools\buat_dataset.py               # bangun ulang bank dataset sintetis di data/
 python -m unittest discover -s tests       # jalankan tes
 ```
 

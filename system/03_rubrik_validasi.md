@@ -1,7 +1,7 @@
 ---
 dokumen: rubrik_validasi
-versi: 1.0
-tanggal: 2026-10-30
+versi: 1.1
+tanggal: 2026-12-22
 peran: Menjawab "kapan sebuah resep boleh naik status?" Dibaca oleh mentor AI dan oleh tools/progress.py.
 otoritas: Di bawah constitution, di atas protokol_mentor
 ---
@@ -29,7 +29,9 @@ Skor tinggi atau challenge yang sukses tidak otomatis berarti Retained atau Mast
 | Portfolio (🎁) | Laporan EDA, Studi Kasus SQL | Proyek lengkap + README + refleksi (masalahnya apa, keputusan, keterbatasan, rekomendasi) |
 | Capstone (🎂) | Analisis End-to-End | Seperti portfolio, ditambah presentasi insight dan bukti verifikasi hasil AI |
 
-Level soal: **L1** terpandu, **L2** terapan (memilih konsep sendiri), **L3** transfer (masalah baru, pendekatan dipilih sendiri). Setiap ujian memuat minimal satu soal L2. Porsi L3 bertambah di fase yang lebih tinggi: mulai Fase 2, challenge validasi minimal L2; mulai Fase 4, minimal L3.
+Level soal: **L1** terpandu, **L2** terapan (memilih konsep sendiri), **L3** transfer (masalah baru, pendekatan dipilih sendiri). Setiap ujian memuat minimal satu soal L2 (atau L3). Porsi L3 bertambah di fase yang lebih tinggi: mulai Fase 2, challenge validasi minimal L2; mulai Fase 4, minimal L3.
+
+Jumlah soal yang diperiksa script: resep materi **3–5 soal + 1 challenge**; retrieval **2–3 soal tanpa challenge**.
 
 Mulai Fase 2, setiap challenge **berawal dari pertanyaan bisnis** (misalnya "produk mana yang penjualannya turun tiga bulan berturut-turut?"), bukan dari instruksi teknis.
 
@@ -39,8 +41,11 @@ Semua syarat harus terpenuhi:
 
 1. **Akurasi ≥ 80%** pada skor gabungan (soal 50%, challenge 50%).
 2. **Pemahaman:** Tasya menjelaskan alasan dari **dua keputusan** yang ia ambil (bukan hanya sintaks).
-3. **Bukti tersimpan:** file yang bisa dibuka kembali di folder repo (notebook, `.sql`, `.xlsx`, `.pbix`, gambar, atau PDF), dirujuk di Evidence Entry.
-4. **Cakupan lengkap:** ujian mencakup semua item *Wajib* resep itu di `system/09_kurikulum.md`.
+3. **Bukti tersimpan:** file yang bisa dibuka kembali di folder repo (notebook, `.sql`, `.xlsx`, `.pbix`, gambar, atau PDF), dirujuk di Evidence Entry. Khusus notebook `.ipynb`, wajib **bisa dijalankan ulang dari awal sampai akhir** (*Restart & Run All*) tanpa error, dengan file data/modul lokal tersimpan di samping notebook; sel yang memang sengaja menampilkan error diberi tag `raises-exception`. `tools/simpan.py` dan workflow GitHub `notebook` menjalankannya ulang lewat `tools/cek_notebook.py`.
+4. **Cakupan lengkap:** kolom `cakupan` memuat **semua** item *Wajib* resep itu di `system/09_kurikulum.md` (diperiksa otomatis oleh `tools/progress.py`).
+5. **Rekaman ujian:** kolom `ujian` mencatat setiap soal (`level`, `pertanyaan`, `skor`) dan `challenge` (`level`, `deskripsi`, `skor`). Script menghitung ulang skor gabungan dari rekaman ini; `skor_persen` yang berbeda lebih dari 1 poin ditolak.
+
+Syarat 4 dan 5 berlaku untuk validasi resep materi dan retrieval. Portfolio/Capstone tetap dinilai dengan rubrik proyeknya, dan entri format lama yang sudah ada di `state/evidence/` tidak diperiksa ulang.
 
 Jika tidak lulus: status tetap. Mentor memberi umpan balik, dan Tasya boleh mengulang kapan saja dengan soal berbeda, tanpa batas jumlah percobaan.
 
@@ -56,14 +61,14 @@ Aturan:
 - Untuk **Validated**, bantuan AI boleh (tidak dibatasi), tetapi modenya wajib dicatat apa adanya dan keluaran AI tidak dianggap benar otomatis.
 - Untuk **Retained** dan **Mastered**, mode wajib **Independent**.
 
-## 5. Syarat Retained (retrieval review)
+## 5. Syarat Retained (retrieval review fleksibel)
 
-- Dilakukan **minimal 7 hari** setelah tanggal Validated.
-- 2–3 soal **retrieval** tanpa membuka catatan, pada **konteks baru**.
+- Bisa dilakukan **kapan saja** pada resep yang sudah selesai (`validated` atau `retained`), tanpa wajib menunggu jeda 7 hari.
+- 2–3 soal **retrieval** (tanpa challenge, minimal satu L2/L3) tanpa membuka catatan, pada **konteks baru**, memprioritaskan `konsep_lemah` yang masih tercatat.
 - Akurasi **≥ 80%**, mode **Independent**.
-- Jadwal otomatis: review pertama H+7 setelah Validated. Setelah lulus, konfirmasi dijadwalkan H+30 dari tanggal Validated (paling cepat 7 hari setelah retrieval). Setelah konfirmasi lulus, tidak ada review terjadwal lagi.
+- Jadwal otomatis (penanda prioritas `★` di `progress.py due`): review pertama H+7 setelah Validated. Setelah lulus, konfirmasi dijadwalkan H+30 dari tanggal Validated (paling cepat 7 hari setelah retrieval). Setelah konfirmasi lulus, tidak ada review terjadwal lagi.
 
-Jika retrieval gagal: status **tidak turun**. Resep diberi tanda `perlu_review` dan dijadwalkan ulang H+3.
+Jika retrieval gagal: status **tidak turun**. Resep diberi tanda `perlu_review`, dijadwalkan ulang H+3 sebagai prioritas `★`, dan kesalahan dicatat di `konsep_lemah`.
 
 ## 6. Syarat Mastered
 
@@ -86,10 +91,14 @@ Setiap perubahan status disertai satu entri:
 | level_soal | Ringkasan L1/L2/L3 yang diuji |
 | bukti | Daftar path file di repo (atau URL) |
 | pemahaman | Dua keputusan beserta alasannya (wajib untuk `validasi`) |
+| cakupan | Daftar item *Wajib* yang diuji (cek: `python tools/progress.py cakupan <id>`). Wajib semua untuk `validasi` resep materi; minimal satu untuk `retrieval` |
+| ujian | Rekaman terstruktur `soal` (`level`, `pertanyaan`, `skor`) dan `challenge` (`level`, `deskripsi`, `skor`, khusus `validasi`). Skor gabungan dihitung ulang otomatis (toleransi 1 poin) |
+| kesalahan | Opsional: daftar konsep yang masih salah (`konsep: catatan`), disimpan ke `konsep_lemah` di `state.yaml` meski gagal |
+| teratasi | Opsional: daftar konsep lemah lama yang sudah dikuasai dan dihapus dari `konsep_lemah` |
 | konteks | Khusus `mastery`: minimal dua konteks berbeda beserta buktinya |
 | keputusan | Status baru yang diusulkan; tulis `tetap` bila tidak lulus |
 
-`tools/progress.py` menghitung sendiri hasil akhirnya. Bila `keputusan` tidak sama dengan hasil perhitungan, entri ditolak.
+`tools/progress.py` menghitung sendiri hasil akhirnya. Bila `keputusan` tidak sama dengan hasil perhitungan, entri ditolak. Entri lama di `state/evidence/` sebelum format `cakupan`/`ujian` tetap sah dan tidak diperiksa ulang.
 
 ## 8. Resep opsional
 

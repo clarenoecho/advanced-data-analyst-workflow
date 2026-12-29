@@ -1,6 +1,6 @@
-# 🤖 Panduan Mentor di Antigravity (Dapur Data v2.0)
+# 🤖 Panduan Mentor di Antigravity (Dapur Data v2.1)
 
-Sejak versi 2.0, sistem belajar **Dapur Data: Advanced Data Analyst** berjalan langsung di **Antigravity**. Tidak ada lagi file aturan yang perlu diunggah manual, tidak ada batas unggah file harian, dan mentor bisa langsung membaca file notebook/kode latihanmu di laptop.
+Sejak versi 2.0, sistem belajar **Dapur Data: Advanced Data Analyst** berjalan langsung di **Antigravity**. Tidak ada lagi file aturan yang perlu diunggah manual, tidak ada batas unggah file harian, dan mentor bisa langsung membaca file notebook/kode latihanmu di laptop. Mulai v2.1, sesi baru otomatis mendapat ringkasan posisi lewat hook `SessionStart`, skill dipecah menjadi 3 modul fokus, validasi memeriksa `cakupan` + rekaman `ujian` + notebook bukti, review bersifat fleksibel, dan tersedia bank dataset sintetis di `data/`.
 
 ---
 
@@ -13,7 +13,11 @@ Sejak versi 2.0, sistem belajar **Dapur Data: Advanced Data Analyst** berjalan l
    ```
 3. Begitu folder ini dibuka sebagai workspace, Antigravity otomatis membaca:
    - [`AGENTS.md`](../AGENTS.md) — aturan utama mentor Dapur Data, hierarki dokumen, dan batas integritas.
-   - [`.agents/skills/dapur-data-mentor/SKILL.md`](../.agents/skills/dapur-data-mentor/SKILL.md) — prosedur lengkap untuk setiap command belajar.
+   - [`.agents/hooks.json`](../.agents/hooks.json) & [`.agents/hooks/session_start.py`](../.agents/hooks/session_start.py) — hook `SessionStart` yang otomatis menyuntikkan ringkasan posisi resep aktif, prioritas review, dan konsep lemah saat membuka chat baru.
+   - 3 skill modular di `.agents/skills/`:
+     - [`mentor-progres`](../.agents/skills/mentor-progres/SKILL.md) (`cek progres`, `simpan`)
+     - [`mentor-materi`](../.agents/skills/mentor-materi/SKILL.md) (`lanjut`, `bingung`, `teruskan`)
+     - [`mentor-evaluasi`](../.agents/skills/mentor-evaluasi/SKILL.md) (`latihan`, `ujian`, `review`)
 4. Mulai percakapan baru di dalam workspace tersebut dan ketik:
    ```text
    cek progres
@@ -44,12 +48,12 @@ cek progres  →  lanjut (1–3 subtopik)  →  latihan  →  ujian  →  setuju
 
 | Ketik | Fungsi |
 |---|---|
-| `cek progres` | Menampilkan `state/dashboard.md` apa adanya & daftar review jatuh tempo (`progress.py due`) |
+| `cek progres` | Menampilkan `state/dashboard.md` apa adanya & daftar resep siap review (`★` prioritas) |
 | `lanjut` | Mempelajari 2–3 subtopik (atau 1–2 subtopik di Fase 0) dari resep aktif |
 | `latihan` | 3–5 soal + 1 challenge pemanasan dari materi yang sudah diajarkan (tanpa Evidence Entry) |
-| `ujian` | Ujian resmi ("dicicip") sesuai rubrik validasi, lalu penyusunan Evidence Entry |
-| `review` | Retrieval review (2–3 soal tanpa catatan, konteks baru, mode `independent`) |
-| `simpan` | Merangkum sesi, menampilkan Evidence Entry, lalu menyimpannya setelah kamu setuju |
+| `ujian` | Ujian resmi ("dicicip") sesuai rubrik validasi (`cakupan` + `ujian` + cek notebook), lalu penyusunan Evidence Entry |
+| `review` | Retrieval review fleksibel (kapan saja, 2–3 soal tanpa catatan, konteks baru, mode `independent`) |
+| `simpan` | Merangkum sesi, simulasi `--dry`, menampilkan Evidence Entry, lalu menyimpannya setelah kamu setuju |
 | `bingung` | Meminta penjelasan ulang yang lebih sederhana dengan analogi atau langkah lebih kecil |
 | `teruskan` | Melanjutkan materi jika penjelasan sebelumnya dibagi per subtopik |
 
@@ -68,7 +72,8 @@ cek progres  →  lanjut (1–3 subtopik)  →  latihan  →  ujian  →  setuju
 3. Balas dengan persetujuan (misalnya: *"oke simpan"* atau *"setuju, lanjut simpan"*).
 4. Mentor menjalankan `tools/simpan.py --berkas entri_sementara.yaml` yang otomatis melakukan:
    - `git pull --rebase --autostash`
-   - validasi rubrik (`tools/progress.py apply --dry` lalu terapkan)
+   - validasi rubrik (`tools/progress.py apply --dry`, termasuk cek `cakupan` dan hitung ulang skor `ujian`)
+   - eksekusi ulang notebook bukti (`tools/cek_notebook.py`, jika `nbclient` terpasang)
    - pembaruan `state/state.yaml`, `state/dashboard.md`, dan `state/evidence/`
    - cek konsistensi (`tools/progress.py check`)
    - satu commit berisi file state + file bukti, lalu `git push` ke GitHub
